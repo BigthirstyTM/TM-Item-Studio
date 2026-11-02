@@ -12,6 +12,10 @@ public partial class Home
     private string? moodStatus;
     private bool gameDataIndexed;
     private readonly List<string> assetLoadErrors = new();
+    private readonly Dictionary<Gbx, GbxDependencyLoader.Result> dependencyReports = new(ReferenceEqualityComparer.Instance);
+    private IReadOnlyList<GbxDependencyLoader.Result> CurrentDependencyReports => variantSources
+        .Select(source => source.Document).Distinct(ReferenceEqualityComparer.Instance)
+        .OfType<Gbx>().Where(dependencyReports.ContainsKey).Select(document => dependencyReports[document]).ToArray();
 
     private async Task SetViewportMood(string mood)
     {

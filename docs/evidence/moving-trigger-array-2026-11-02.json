@@ -1,0 +1,1861 @@
+{
+  "tests": [
+    {
+      "mode": "Array",
+      "cpBefore": 1,
+      "cpAfter": 1,
+      "lastCpTime": -351,
+      "positionBefore": [
+        336,
+        11.7958,
+        336
+      ],
+      "positionAfter": [
+        335.999,
+        8.014,
+        335.998
+      ],
+      "sha256": "528c26155d3163a8c2eaff761e53de84bf24c7765f7310eb040a93041dd0f1e8"
+    },
+    {
+      "mode": "PhasedArray",
+      "cpBefore": 1,
+      "cpAfter": 1,
+      "lastCpTime": -311,
+      "positionBefore": [
+        336,
+        10.0177,
+        336
+      ],
+      "positionAfter": [
+        335.999,
+        8.014,
+        335.998
+      ],
+      "sha256": "cc7600290c6ad9ab02f24f8e64dc670029505ab9164e6e96df53bdb5a8e59134"
+    },
+    {
+      "mode": "ArrayNone",
+      "cpBefore": 0,
+      "cpAfter": 0,
+      "lastCpTime": 0,
+      "positionBefore": [
+        336,
+        10.5791,
+        336
+      ],
+      "positionAfter": [
+        335.999,
+        8.014,
+        335.998
+      ],
+      "sha256": "b47ecc935a03d5cdff9c9dbba868af30a8b069bf39649c3d58996433ed9e7417"
+    },
+    {
+      "mode": "SharedShape",
+      "cpBefore": 0,
+      "cpAfter": 1,
+      "lastCpTime": 7329,
+      "positionBefore": [
+        336,
+        9.84609,
+        336
+      ],
+      "positionAfter": [
+        343.185,
+        8.127,
+        335.526
+      ],
+      "sha256": "8f0110bedf77dfa3e5312b4a19b6e64a9643b1cb9ec241bee3179df04c2caec3"
+    },
+    {
+      "mode": "SharedGhost",
+      "cpBefore": 0,
+      "cpAfter": 1,
+      "lastCpTime": 7269,
+      "positionBefore": [
+        336,
+        10.4577,
+        336
+      ],
+      "positionAfter": [
+        343.003,
+        8.12901,
+        335.526
+      ],
+      "sha256": "6dd67c7f776a3dae47242701db3db98fbdd74e9b1cb8dc7fcb843ee0f6de875d"
+    },
+    {
+      "mode": "GhostControl",
+      "cpBefore": 1,
+      "cpAfter": 1,
+      "lastCpTime": -291,
+      "positionBefore": [
+        336,
+        9.84609,
+        336
+      ],
+      "positionAfter": [
+        335.999,
+        8.014,
+        335.998
+      ],
+      "sha256": "8a350745300e45d2a373c8df8fae7bc79da8338cc7066865aec3b0b3020c0112"
+    }
+  ],
+  "trace": [
+    {
+      "seconds": 0.061999999976251274,
+      "position": [
+        336,
+        10.7117,
+        336
+      ],
+      "velocity": [
+        0,
+        -7.699,
+        0
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 0.21899999998277053,
+      "position": [
+        336,
+        9.15984,
+        336
+      ],
+      "velocity": [
+        0,
+        -11.1706,
+        0
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 0.375,
+      "position": [
+        336.007,
+        8.0362,
+        336.007
+      ],
+      "velocity": [
+        -0.0044,
+        -0.7506,
+        -0.0068
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 0.5309999999590218,
+      "position": [
+        335.995,
+        8.026,
+        335.993
+      ],
+      "velocity": [
+        0.003,
+        -0.16,
+        -0.009
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 0.7029999999795109,
+      "position": [
+        335.998,
+        8.00899,
+        335.999
+      ],
+      "velocity": [
+        0.001,
+        0.0154,
+        0.0004
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 0.875,
+      "position": [
+        336.001,
+        8.012,
+        335.999
+      ],
+      "velocity": [
+        -0.0052,
+        -0.0013,
+        -0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 1.0469999999622814,
+      "position": [
+        335.999,
+        8.014,
+        335.996
+      ],
+      "velocity": [
+        0.0047,
+        0.0023,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 1.202999999979511,
+      "position": [
+        336.841,
+        8.02923,
+        335.62
+      ],
+      "velocity": [
+        5.8314,
+        0.1316,
+        -3.5136
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 1.375,
+      "position": [
+        337.612,
+        8.038,
+        334.979
+      ],
+      "velocity": [
+        4.6719,
+        0,
+        -4.1782
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 1.5309999999590218,
+      "position": [
+        338.116,
+        8.04202,
+        334.364
+      ],
+      "velocity": [
+        3.5583,
+        0.0081,
+        -0.4689
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 1.702999999979511,
+      "position": [
+        337.732,
+        8.03798,
+        334.441
+      ],
+      "velocity": [
+        0.3888,
+        0.0354,
+        0.2626
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 1.875,
+      "position": [
+        337.22,
+        8.03936,
+        334.477
+      ],
+      "velocity": [
+        3.6868,
+        0.2048,
+        0.2898
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 2.030999999959022,
+      "position": [
+        337.901,
+        8.048,
+        334.902
+      ],
+      "velocity": [
+        5.1952,
+        0.002,
+        2.2169
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 2.202999999979511,
+      "position": [
+        338.926,
+        8.049,
+        335.257
+      ],
+      "velocity": [
+        7.1536,
+        0.004,
+        1.0792
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 2.375,
+      "position": [
+        340.169,
+        8.04911,
+        335.398
+      ],
+      "velocity": [
+        7.7394,
+        0.003,
+        0.4004
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 2.530999999959022,
+      "position": [
+        341.478,
+        8.05,
+        335.451
+      ],
+      "velocity": [
+        7.9095,
+        0.003,
+        0.1448
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 2.702999999979511,
+      "position": [
+        342.805,
+        8.05,
+        335.47
+      ],
+      "velocity": [
+        7.9652,
+        0.003,
+        0.0532
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 2.875,
+      "position": [
+        344.138,
+        8.051,
+        335.476
+      ],
+      "velocity": [
+        7.9843,
+        0.003,
+        0.019
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 3.0469999999622814,
+      "position": [
+        345.464,
+        8.051,
+        335.479
+      ],
+      "velocity": [
+        7.9921,
+        0.003,
+        0.005
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 3.202999999979511,
+      "position": [
+        346.8,
+        8.052,
+        335.48
+      ],
+      "velocity": [
+        7.995,
+        0.003,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 3.375,
+      "position": [
+        348.128,
+        8.052,
+        335.48
+      ],
+      "velocity": [
+        7.996,
+        0.003,
+        -0.0008
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 3.530999999959022,
+      "position": [
+        349.484,
+        8.051,
+        335.482
+      ],
+      "velocity": [
+        7.617,
+        0.003,
+        -0.016
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 3.702999999979511,
+      "position": [
+        349.67,
+        8.07,
+        335.483
+      ],
+      "velocity": [
+        -8.1704,
+        0.005,
+        -0.2874
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 3.875,
+      "position": [
+        348.305,
+        8.071,
+        335.473
+      ],
+      "velocity": [
+        -8.0855,
+        0.005,
+        -0.1513
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.030999999959022,
+      "position": [
+        346.968,
+        8.071,
+        335.461
+      ],
+      "velocity": [
+        -7.9941,
+        0.0049,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.202999999979511,
+      "position": [
+        345.632,
+        8.072,
+        335.461
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.375,
+      "position": [
+        344.304,
+        8.073,
+        335.461
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.546999999962281,
+      "position": [
+        342.96,
+        8.073,
+        335.461
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.702999999979511,
+      "position": [
+        341.632,
+        8.074,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.875,
+      "position": [
+        340.296,
+        8.07501,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 5.030999999959022,
+      "position": [
+        338.96,
+        8.075,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 5.202999999979511,
+      "position": [
+        337.633,
+        8.076,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 5.375,
+      "position": [
+        336.297,
+        8.07701,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 5.530999999959022,
+      "position": [
+        334.968,
+        8.078,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 5.702999999979511,
+      "position": [
+        333.633,
+        8.078,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 5.875,
+      "position": [
+        332.296,
+        8.07901,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6.030999999959022,
+      "position": [
+        330.969,
+        8.08,
+        335.46
+      ],
+      "velocity": [
+        -7.9906,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6.202999999979511,
+      "position": [
+        329.633,
+        8.081,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6.375,
+      "position": [
+        328.297,
+        8.08101,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6.530999999959022,
+      "position": [
+        326.969,
+        8.082,
+        335.46
+      ],
+      "velocity": [
+        -7.9907,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6.702999999979511,
+      "position": [
+        325.633,
+        8.083,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6.875,
+      "position": [
+        324.297,
+        8.083,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 0,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 0
+        }
+      ]
+    },
+    {
+      "seconds": 7.030999999959022,
+      "position": [
+        322.969,
+        8.084,
+        335.46
+      ],
+      "velocity": [
+        -7.9907,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 7.202999999979511,
+      "position": [
+        321.633,
+        8.085,
+        335.46
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 7.375,
+      "position": [
+        320.297,
+        8.08601,
+        335.459
+      ],
+      "velocity": [
+        -7.995,
+        0.005,
+        0.001
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 7.546999999962281,
+      "position": [
+        320.48,
+        8.106,
+        335.461
+      ],
+      "velocity": [
+        8.0086,
+        0.0278,
+        0.0375
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 7.702999999979511,
+      "position": [
+        321.82,
+        8.107,
+        335.471
+      ],
+      "velocity": [
+        7.9846,
+        0.008,
+        0.1094
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 7.875,
+      "position": [
+        323.165,
+        8.10822,
+        335.488
+      ],
+      "velocity": [
+        8.1653,
+        0.007,
+        0.0883
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 8.046999999962281,
+      "position": [
+        324.543,
+        8.11,
+        335.506
+      ],
+      "velocity": [
+        8.177,
+        0.008,
+        0.105
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 8.202999999979511,
+      "position": [
+        325.893,
+        8.111,
+        335.52
+      ],
+      "velocity": [
+        8.0646,
+        0.008,
+        0.0422
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 8.375,
+      "position": [
+        327.236,
+        8.11201,
+        335.524
+      ],
+      "velocity": [
+        8.0204,
+        0.008,
+        0.0157
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 8.530999999959022,
+      "position": [
+        328.576,
+        8.113,
+        335.525
+      ],
+      "velocity": [
+        8.008,
+        0.008,
+        0.008
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 8.702999999979511,
+      "position": [
+        329.905,
+        8.114,
+        335.526
+      ],
+      "velocity": [
+        8.003,
+        0.008,
+        0.0044
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 8.875,
+      "position": [
+        331.242,
+        8.11601,
+        335.526
+      ],
+      "velocity": [
+        8.002,
+        0.0083,
+        0.004
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 9.046999999962281,
+      "position": [
+        332.571,
+        8.11699,
+        335.526
+      ],
+      "velocity": [
+        8.0031,
+        0.008,
+        0.005
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 9.202999999979511,
+      "position": [
+        333.916,
+        8.11799,
+        335.526
+      ],
+      "velocity": [
+        8.0013,
+        0.008,
+        0.0033
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 9.375,
+      "position": [
+        335.244,
+        8.11901,
+        335.526
+      ],
+      "velocity": [
+        8.0017,
+        0.009,
+        0.0037
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 9.546999999962281,
+      "position": [
+        336.581,
+        8.121,
+        335.526
+      ],
+      "velocity": [
+        8.003,
+        0.009,
+        0.005
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 9.702999999979511,
+      "position": [
+        337.91,
+        8.122,
+        335.526
+      ],
+      "velocity": [
+        8.0014,
+        0.009,
+        0.0034
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 9.875,
+      "position": [
+        339.247,
+        8.12301,
+        335.526
+      ],
+      "velocity": [
+        8.0017,
+        0.009,
+        0.0037
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 10.046999999962281,
+      "position": [
+        340.584,
+        8.124,
+        335.526
+      ],
+      "velocity": [
+        8.003,
+        0.009,
+        0.005
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 10.202999999979511,
+      "position": [
+        341.913,
+        8.126,
+        335.526
+      ],
+      "velocity": [
+        8.0014,
+        0.009,
+        0.0034
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 10.375,
+      "position": [
+        343.249,
+        8.12701,
+        335.526
+      ],
+      "velocity": [
+        8.0017,
+        0.009,
+        0.004
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 10.546999999962281,
+      "position": [
+        344.586,
+        8.128,
+        335.526
+      ],
+      "velocity": [
+        8.003,
+        0.009,
+        0.005
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 10.702999999979511,
+      "position": [
+        345.915,
+        8.13,
+        335.526
+      ],
+      "velocity": [
+        8.0014,
+        0.009,
+        0.004
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 10.875,
+      "position": [
+        347.252,
+        8.13101,
+        335.526
+      ],
+      "velocity": [
+        8.0017,
+        0.009,
+        0.004
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 11.046999999962281,
+      "position": [
+        348.589,
+        8.132,
+        335.526
+      ],
+      "velocity": [
+        8.004,
+        0.009,
+        0.005
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 11.202999999979511,
+      "position": [
+        349.919,
+        8.134,
+        335.526
+      ],
+      "velocity": [
+        8.0014,
+        0.009,
+        0.004
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 11.35899999999674,
+      "position": [
+        351.128,
+        8.13499,
+        335.526
+      ],
+      "velocity": [
+        8.003,
+        0.009,
+        0.005
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 11.514999999955762,
+      "position": [
+        351.118,
+        8.22142,
+        335.49
+      ],
+      "velocity": [
+        -8.0423,
+        0.0523,
+        -0.0906
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 11.686999999976251,
+      "position": [
+        349.771,
+        8.157,
+        335.471
+      ],
+      "velocity": [
+        -8.078,
+        0.011,
+        -0.136
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 11.85899999999674,
+      "position": [
+        348.436,
+        8.15864,
+        335.46
+      ],
+      "velocity": [
+        -7.994,
+        0.011,
+        0.002
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    },
+    {
+      "seconds": 12.014999999955762,
+      "position": [
+        347.101,
+        8.16001,
+        335.46
+      ],
+      "velocity": [
+        -7.9947,
+        0.0113,
+        0.002
+      ],
+      "players": [
+        {
+          "spawnStatus": 2,
+          "name": "BigthirstyTM",
+          "raceRank": 1,
+          "cpCount": 1,
+          "bestTime": -1,
+          "taRank": 1,
+          "lastCpTime": 7339
+        }
+      ]
+    }
+  ],
+  "workingMovingTrigger": false
+}

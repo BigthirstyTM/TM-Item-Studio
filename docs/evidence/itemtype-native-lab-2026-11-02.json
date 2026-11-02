@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-02",
+  "scope": "Native research results; not full specialized gameplay support",
+  "types": [
+    {
+      "type": "Undefined",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Undefined-native.json"
+    },
+    {
+      "type": "Ornament",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Ornament-native.json"
+    },
+    {
+      "type": "PickUp",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "PickUp-native.json"
+    },
+    {
+      "type": "Character",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Character-native.json"
+    },
+    {
+      "type": "Vehicle",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Vehicle-native.json"
+    },
+    {
+      "type": "Spot",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Spot-native.json"
+    },
+    {
+      "type": "Cannon",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Cannon-native.json"
+    },
+    {
+      "type": "Group",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Group-native.json"
+    },
+    {
+      "type": "Decal",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Decal-native.json"
+    },
+    {
+      "type": "Turret",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Turret-native.json"
+    },
+    {
+      "type": "Wagon",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "Wagon-native.json"
+    },
+    {
+      "type": "EntitySpawner",
+      "modelVisible": true,
+      "specializedGameplay": "unproven",
+      "nativeEvidence": "EntitySpawner-native.json"
+    },
+    {
+      "type": "Block",
+      "fabricatedProbe": "crashed; quarantined",
+      "nativeGraphCopy": "round-tripped and native FID-loaded; custom block placement unresolved"
+    },
+    {
+      "type": "Vehicle_Native",
+      "nativeGraph": "not retained as an anchored item (GetItems total 0)"
+    },
+    {
+      "type": "Character_Native",
+      "nativeGraph": "not retained as an anchored item (GetItems total 0)"
+    }
+  ],
+  "checkpoint": {
+    "CheckpointMovingOutside": 0,
+    "CheckpointMovingInside": 1
+  },
+  "audio": {
+    "capture": "Windows default output loopback, 16 seconds each",
+    "rmsPcm16": {
+      "control": 0.478817,
+      "permanent": 0.478811,
+      "spawn": 0.478771
+    },
+    "conclusion": "Near-silent output; no audible item playback established"
+  },
+  "specializedGraphs": {
+    "GroupGraph": "Native map-load crash; quarantined",
+    "WagonGraph": "Native map-load crash; quarantined",
+    "DecalGraph": "FID preload passed, native map-load crash; quarantined"
+  },
+  "catalog": {
+    "rootFiles": 36172,
+    "decalRoots": 27,
+    "particleEmitterRoots": 61,
+    "bulletRoots": 6,
+    "scope": "Extracted GameData root headers only, not embedded graphs"
+  },
+  "artifacts": {
+    "ItemType-native-showcase.mp4": {
+      "bytes": 2436316,
+      "sha256": "3647a72a6516c989425a1bdc152be59a241a9881d7470b0b4581e5d92879d866"
+    },
+    "Checkpoint-native-comparison.mp4": {
+      "bytes": 1448251,
+      "sha256": "19e8bdef8d823419bf039fba2b4931543d211660b56cbae346205b9e3008693f"
+    },
+    "TMIS-ItemType-research.zip": {
+      "bytes": 1476467,
+      "sha256": "1658a1f87154fb4f2c39752412e9b0ce245c1c9f045902b0e34a4821ab5c0f28"
+    }
+  },
+  "nativeTestedItems": {
+    "TMIS_Lab_Cannon.Item.Gbx": "0123a0f5850f1a32ddcf302a62db61ec19a46d3ce149078525ae637e414b6d79",
+    "TMIS_Lab_Character.Item.Gbx": "7f844143a419fbad831d9cd0da1de0f28b25744b1f54a1da7a1038f45b6e3602",
+    "TMIS_Lab_Decal.Item.Gbx": "d7d527fa4ea21ebb9623c107d19d2787c3baa61dd6b39e457a138ef3b60afc90",
+    "TMIS_Lab_EntitySpawner.Item.Gbx": "909d6c87d9a1ee7eae61554d7ec933709068fd567b319df13467b36918f5bae3",
+    "TMIS_Lab_Group.Item.Gbx": "231d93745a181fb192446a353133ae471e19a8f98416d80a286238b89e1bf3ec",
+    "TMIS_Lab_Ornament.Item.Gbx": "8a077843b63ba6aab47748dcc243535eed54282e13f2b58726af974f4e1eeae9",
+    "TMIS_Lab_PickUp.Item.Gbx": "b5977280f2d385b6fbd3b39a3943908f6c8b3fe3991156e950bb1222082dabdf",
+    "TMIS_Lab_Spot.Item.Gbx": "59512ede7b333fe72ba56dd02b8d91280b8fa819cfa4ff7449597a5719a20123",
+    "TMIS_Lab_Turret.Item.Gbx": "0a3fecbd56258982940e5d679f053d9c3a340dd13243a1fe2dd18a393084970f",
+    "TMIS_Lab_Undefined.Item.Gbx": "3ffdd3abfa3581802f830cc89cd5e0d05da1ac1e44dca886c373356e1fec00d4",
+    "TMIS_Lab_Vehicle.Item.Gbx": "dc573b8159d4059a67437b842c4c8b68534269b3a1ec3cddcec0c01e2e6c7438",
+    "TMIS_Lab_Wagon.Item.Gbx": "6e60325eb98a5d6ee43c5de8efe6f19e2780a94ca0a1920bbb74c1be9237ebb8"
+  }
+}
