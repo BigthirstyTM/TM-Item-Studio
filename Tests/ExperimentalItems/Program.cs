@@ -6,6 +6,7 @@ using GBX.NET.Engines.Plug;
 using GBX.NET.Engines.Meta;
 using KC=GBX.NET.Engines.Meta.NPlugDyna_SKinematicConstraint;
 Gbx.LZO=new GBX.NET.LZO.MiniLZO();
+if(args.Length==4&&args[0]=="--trigger-array"){TriggerArrayLab.Run(args[1],args[2],args[3]);return;}
 if(args.Length==3&&args[0]=="--block-copy"){
  var doc=Gbx.Parse<CGameItemModel>(args[1]);var block=doc.Node.EntityModelEdition as CGameBlockItem??throw new ArgumentException("Expected native block item");
  Console.WriteLine($"Type={doc.Node.ItemType}, archetype={block.ArchetypeBlockInfoId}, collection={block.ArchetypeBlockInfoCollectionId}, variants={block.CustomizedVariants?.Count}");
