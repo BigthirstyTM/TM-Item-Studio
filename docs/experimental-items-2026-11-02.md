@@ -2,6 +2,8 @@
 
 This is a progress report, not a claim that all requested capabilities are implemented. Evidence: [native experiment summary](evidence/experimental-items-2026-11-02.json). Raw local captures and generated candidates are in `artifacts/experimental-items/`.
 
+Follow-up: [executed native ItemType laboratory, videos and dependency inspector](itemtype-native-lab-2026-11-02.md). The sections below describe the earlier baseline; the follow-up records subsequent tests and remaining limits.
+
 ## Delivered editor changes
 
 - **+ Instance** retains the source at placement 1 and adds placement 2. Further clicks add another linked placement.

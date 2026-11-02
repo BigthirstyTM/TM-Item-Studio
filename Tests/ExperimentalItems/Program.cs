@@ -6,6 +6,13 @@ using GBX.NET.Engines.Plug;
 using GBX.NET.Engines.Meta;
 using KC=GBX.NET.Engines.Meta.NPlugDyna_SKinematicConstraint;
 Gbx.LZO=new GBX.NET.LZO.MiniLZO();
+if(args.Length==3&&args[0]=="--block-copy"){
+ var doc=Gbx.Parse<CGameItemModel>(args[1]);var block=doc.Node.EntityModelEdition as CGameBlockItem??throw new ArgumentException("Expected native block item");
+ Console.WriteLine($"Type={doc.Node.ItemType}, archetype={block.ArchetypeBlockInfoId}, collection={block.ArchetypeBlockInfoCollectionId}, variants={block.CustomizedVariants?.Count}");
+ doc.Node.Name="TMIS_Lab_BlockNative";doc.Node.Ident=new("TMIS_ItemTypeLab\\TMIS_Lab_BlockNative.Block.Gbx",26,"TM_Item_Studio");
+ doc.Save(args[2]);_=Gbx.Parse<CGameItemModel>(args[2]);return;
+}
+if(args.Length==4&&args[0]=="--types"){TypeGallery.Run(args[1],args[2],args[3]);return;}
 if(args.Length==3&&args[0]=="--common"){
  Directory.CreateDirectory(args[2]);
  foreach(var mode in new[]{"OrnamentControl","PickUp","AudioPermanent","AudioSpawn"}){
@@ -28,7 +35,7 @@ if(args.Length==3&&args[0]=="--catalog"){
 }
 if(args.Length==2&&args[0]=="--particle"){
  var d=Gbx.Parse<CPlugParticleEmitterModel>(args[1]);var visited=new HashSet<object>(ReferenceEqualityComparer.Instance);
- void Walk(object? n,string path,int depth){if(n is null||depth>9)return;if(n is string||n.GetType().IsPrimitive||n.GetType().IsEnum||n.GetType().IsValueType){Console.WriteLine(path+"="+n);return;}if(!visited.Add(n))return;if(n is System.Collections.IEnumerable seq){int i=0;foreach(var v in seq)Walk(v,path+"/"+i++,depth+1);return;}Console.WriteLine(path+":"+n.GetType().Name);foreach(var prop in n.GetType().GetProperties())if(prop.GetIndexParameters().Length==0&&prop.Name is not("Chunks" or "References")){try{Walk(prop.GetValue(n),path+"/"+prop.Name,depth+1);}catch{}}}
+ void Walk(object? n,string path,int depth){if(n is null||depth>9)return;if(n is string||n.GetType().IsPrimitive||n.GetType().IsEnum||n.GetType().IsValueType){Console.WriteLine(path+"="+n);return;}if(!visited.Add(n))return;if(n is System.Collections.IEnumerable seq){int i=0;foreach(var v in seq)Walk(v,path+"/"+i++,depth+1);return;}Console.WriteLine(path+":"+n.GetType().Name);foreach(var prop in n.GetType().GetProperties())if(prop.GetIndexParameters().Length==0&&prop.Name != "References"){try{Walk(prop.GetValue(n),path+"/"+prop.Name,depth+1);}catch{}}}
  Walk(d.Node,"root",0);return;
 }
 if(args.Length is 4 or 5&&args[0]=="--map"){

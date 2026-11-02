@@ -45,6 +45,7 @@
                         <li><code>@diagnostic.Code</code>: @diagnostic.Message</li>
                     }
                 </ul>
+                <DependencyReport Results="CurrentDependencyReports" />
             </div>
         </details>
         <div class="studio-upload">
@@ -2457,6 +2458,7 @@ else if (itemModel is null)
             foreach (var source in variantSources.GroupBy(source => source.Document).Select(group => group.First()))
             {
                 var result = await GbxDependencyLoader.HydrateAsync(source.Document, ResolveGameData);
+                dependencyReports[source.Document] = result;
                 count += result.LoadedCount;
                 foreach (var reference in result.Missing) missing.Add(reference);
                 await PrepareAssetPreview(source);
@@ -2472,6 +2474,7 @@ else if (itemModel is null)
 
     private async Task LoadFileSet(IReadOnlyList<IBrowserFile> files)
     {
+        dependencyReports.Clear();
         editablePathPlan = null;bezierSettings=new();ResetPathHistory();
         selectedPathSegment = 0;
         if (isViewerInitialized) await SyncPathSegments();
@@ -2613,6 +2616,7 @@ else if (itemModel is null)
                     return new GbxDependencyLoader.ResolvedFile(dependencyFile.Name, dependencyBytes);
                 });
                 externalCount += dependencies.LoadedCount;
+                dependencyReports[parsedDocument] = dependencies;
                 foreach (var missing in dependencies.Missing) externalMissing.Add(missing);
                 foreach (var failed in dependencies.Failed) externalFailed.Add(failed);
 

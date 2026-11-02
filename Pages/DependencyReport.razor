@@ -1,0 +1,38 @@
+@using TM_Item_Studio.Models
+
+<section aria-label="Dependency inspection">
+    <h6>External model dependencies</h6>
+    <p class="small text-muted">Missing files and parser errors for the loaded items. This scan follows model GBX references; it does not verify every texture, sound, or in-game effect.</p>
+    <input class="form-control form-control-sm mb-2" type="search" aria-label="Search dependency issues" placeholder="Search filename or error…" @bind="search" @bind:event="oninput" />
+    @if (!Results.Any())
+    {
+        <p class="small">No dependency scan available. Open item files or load GameData to scan references.</p>
+    }
+    else if (!Issues.Any())
+    {
+        <p class="small">No unresolved model references were reported by this scan.</p>
+    }
+    else
+    {
+        <p class="small">@Issues.Count() issue(s). Load the matching GameData folder or open the item together with its referenced GBX files.</p>
+        <ul class="small" style="max-height:18rem;overflow:auto;overflow-wrap:anywhere">
+            @foreach (var issue in Issues.Where(x => x.Text.Contains(search, StringComparison.OrdinalIgnoreCase)))
+            {
+                <li><strong>@issue.Status:</strong> @issue.Text</li>
+            }
+        </ul>
+        @if (!Issues.Any(x => x.Text.Contains(search, StringComparison.OrdinalIgnoreCase)))
+        {
+            <p class="small">No matching issues.</p>
+        }
+    }
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<GbxDependencyLoader.Result> Results { get; set; } = [];
+    private string search = "";
+    private IEnumerable<(string Status, string Text)> Issues => Results
+        .SelectMany(result => result.Missing.Select(path => (Status: "Missing", Text: path))
+            .Concat(result.Failed.Select(error => (Status: "Parser/resolver error", Text: error))))
+        .Distinct().OrderBy(issue => issue.Text, StringComparer.OrdinalIgnoreCase);
+}
