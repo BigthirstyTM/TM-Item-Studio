@@ -87,7 +87,7 @@ var plainReport = ItemFlagConversion.Inspect(plain);
 Check(!plainReport.IsFlag, "a plain item was reported as a flag");
 Check(plainReport.Deviations.Any(d => d.Field == "EntityModel"), "the missing variant list was not reported");
 Check(plainReport.Deviations.Any(d => d.Field == "PlacementClass"), "the missing placement class was not reported");
-Check(Save(plain).SequenceEqual(before), "Inspect modified the item");
+Check(Save(plain).SnapshotEquals(before), "Inspect modified the item");
 
 // ---- conversion produces the measured flag shape and survives save/reparse ----
 
@@ -107,7 +107,7 @@ var variants = (NPlugItem_SVariantList)reopened.EntityModel!;
 Check(variants.Version == ItemFlagConversion.VariantListVersion, "the variant list version was not set to the measured value");
 Check(variants.Variants is { Length: 1 }, "the wrapped item did not keep exactly one variant");
 Check(variants.Variants![0].Tags is { } tags
-    && tags["Type"] == "Flag" && tags["MatModifier"] == "Ice", "the flag tags did not round-trip");
+    && tags.GetValueOrDefault("Type") == "Flag" && tags.GetValueOrDefault("MatModifier") == "Ice", "the flag tags did not round-trip");
 Check(variants.Variants[0].EntityModel is CPlugPrefab { Ents.Length: 1 }, "the original prefab did not survive wrapping");
 
 var placement = reopened.DefaultPlacement!;
@@ -134,7 +134,7 @@ for (var i = 0; i < expectedLayouts.Length; i++)
     Check(stored.ItemCount == expected.ItemCount && stored.ItemSpacing == expected.ItemSpacing
         && stored.NormedPos == expected.NormedPos && stored.FillDir == expected.FillDir,
         $"patch layout {i} changed across save/reparse");
-    Check(stored.OnlyOnGroups is not null && stored.OnlyOnGroups.SequenceEqual(expected.OnlyOnGroups),
+    Check(stored.OnlyOnGroups is not null && stored.OnlyOnGroups.SnapshotEquals(expected.OnlyOnGroups),
         $"patch layout {i} group list changed across save/reparse");
 }
 Check(placementClass.PatchLayouts[0].OnlyOnGroups!.Length == 9, "the first patch layout lost its nine border groups");
@@ -163,14 +163,14 @@ var existingList = new NPlugItem_SVariantList
 static CPlugPrefab existingListEntity() => new() { Version = 11, Ents = [] };
 var tooNewBytes = Save(tooNew);
 Reject(() => ItemFlagConversion.Convert(tooNew), "a newer variant list version was converted anyway");
-Check(Save(tooNew).SequenceEqual(tooNewBytes), "the refused version edit changed the item");
+Check(Save(tooNew).SnapshotEquals(tooNewBytes), "the refused version edit changed the item");
 
 var opaque = CustomItem();
 var opaquePlacement = (CGameItemPlacementParam)opaque.DefaultPlacement!;
 opaquePlacement.Chunks.Add(new SkippableChunk(0x2E020005) { Data = [1, 2, 3, 4, 5, 6, 7, 8] });
 var opaqueBytes = Save(opaque);
 Reject(() => ItemFlagConversion.Convert(opaque), "an opaque placement-class chunk was overwritten");
-Check(Save(opaque).SequenceEqual(opaqueBytes), "the refused opaque-chunk edit changed the item");
+Check(Save(opaque).SnapshotEquals(opaqueBytes), "the refused opaque-chunk edit changed the item");
 
 var external = CustomItem();
 var externalTable = new GbxRefTable();
@@ -190,7 +190,7 @@ Reject(() => ItemFlagConversion.Convert(noModel), "an item without an entity mod
 
 // ---- an item without placement parameters gets a complete serialized flag placement ----
 
-var noPlacement = new CGameItemModel { Name = "no placement", EntityModel = new CPlugPrefab { Version = 11, Ents = [] } };
+var noPlacement = new CGameItemModel { Name = "no placement", DefaultPlacement = null, EntityModel = new CPlugPrefab { Version = 11, Ents = [] } };
 noPlacement.CreateChunk<CGameItemModel.HeaderChunk2E002000>();
 noPlacement.CreateChunk<CGameItemModel.Chunk2E002019>().Version = 15;
 noPlacement.CreateChunk<CGameItemModel.Chunk2E00100C>();
@@ -199,33 +199,36 @@ Check(noPlacementReport.IsFlag, "an item without placement parameters did not ge
 Check(noPlacementReport.Applied.Any(d => d.Contains("created embedded placement")),
     "the newly created placement parameter was not reported");
 var noPlacementReopened = Reopen(Save(noPlacement));
-Check(((NPlugItem_SVariantList)noPlacementReopened.EntityModel!).Variants![0].Tags!["Type"] == "Flag",
+Check(((NPlugItem_SVariantList)noPlacementReopened.EntityModel!).Variants![0].Tags!.GetValueOrDefault("Type") == "Flag",
     "the tag did not round-trip without a placement parameter");
 Check(ItemFlagConversion.IsFlagItem(noPlacementReopened), "the newly created placement did not round-trip: " + ItemFlagConversion.Inspect(noPlacementReopened).Summary);
 
 // Reproduce the browser's real absent-placement source; export must isolate the open document.
 var fixturePath = Path.Combine(AppContext.BaseDirectory, "../../../../../Tests/Browser/Fixtures/animation-static-first.Item.Gbx");
 var absentSource = Gbx.Parse<CGameItemModel>(fixturePath);
+// Since 2.5.3 the model constructor initializes placement even when the
+// source file omits it. Explicitly exercise the absent-placement branch.
+absentSource.Node.DefaultPlacement = null;
 Check(absentSource.Node.DefaultPlacement is null, "the browser regression fixture unexpectedly has placement");
 var absentBefore = Save(absentSource.Node);
 foreach (var normalize in new[] { true, false })
 {
     var absentExport = ItemFlagExport.Export(absentSource, normalize, "AbsentPlacement");
     Check(ItemFlagConversion.IsFlagItem(Reopen(absentExport.Bytes)), "absent-placement export is not a complete flag");
-    Check(Save(absentSource.Node).SequenceEqual(absentBefore), "flag export mutated the absent-placement source");
+    Check(Save(absentSource.Node).SnapshotEquals(absentBefore), "flag export mutated the absent-placement source");
 }
 var preservePlacement = CustomItem();
 var preserveBytes = Save(preservePlacement);
 Reject(() => ItemFlagExport.Export(new Gbx<CGameItemModel>(preservePlacement), normalizePlacement: false),
     "an incompatible placement was silently exported without normalization");
-Check(Save(preservePlacement).SequenceEqual(preserveBytes), "refused flag export mutated its source");
+Check(Save(preservePlacement).SnapshotEquals(preserveBytes), "refused flag export mutated its source");
 
 // ---- the measured shape is the one the vanilla files use (guards against a silent format drift) ----
 
 Check(ItemFlagConversion.CreatePatchLayouts().Length == 8, "the flag patch layout count changed");
 Check(ItemFlagConversion.CreatePatchLayouts()[4].OnlyOnGroups.Single() == "BorderWater",
     "the water patch layout group changed");
-Check(ItemFlagConversion.CreateFlagTags()["Type"] == "Flag" && ItemFlagConversion.CreateFlagTags()["MatModifier"] == "Ice",
+Check(ItemFlagConversion.CreateFlagTags().GetValueOrDefault("Type") == "Flag" && ItemFlagConversion.CreateFlagTags().GetValueOrDefault("MatModifier") == "Ice",
     "the measured flag tags changed");
 
 // ---- the export converts its own snapshot and leaves the open document untouched ----
@@ -246,7 +249,7 @@ var exported = Reopen(export.Bytes);
 Check(exported.Ident?.Id == export.IdentId, "the export id does not match the reported id");
 Check(ItemFlagConversion.IsFlagItem(exported), "the exported file is not a flag");
 Check(document.EntityModel is CPlugPrefab, "the export restructured the open document");
-Check(Save(document).SequenceEqual(documentBytes), "the export changed the open document's bytes");
+Check(Save(document).SnapshotEquals(documentBytes), "the export changed the open document's bytes");
 
 var suffixed = ItemFlagExport.Export(documentFile);
 Check(suffixed.IdentId.EndsWith(ItemFlagExport.IdSuffix, StringComparison.Ordinal),

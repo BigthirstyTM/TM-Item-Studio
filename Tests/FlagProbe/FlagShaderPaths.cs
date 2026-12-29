@@ -27,12 +27,12 @@ internal static class FlagShaderPaths
             var mat=Gbx.Parse<CPlugMaterial>(Data+"Stadium/Media/Material/ItemFlag.Material.Gbx").Node;
             foreach(var c in mat.Chunks.Where(c=>c.Ignore).ToArray()) mat.Chunks.Remove(c);
             mat.CustomMaterial=null;
-            var chunk=mat.Chunks.OfType<CPlugMaterial.Chunk09079015>().Single();chunk.U03=[];chunk.U04=null;
+            var chunk=mat.Chunks.OfType<CPlugMaterial.Chunk09079015>().Single();mat.ColorTargetTables=[];mat.MaterialWaterArray=null;
             var parent=Gbx.Parse<CPlugMaterial>(Data+"Techno3/Media/Material/Tech3_Warp_TDiffSpec_VertexTween.Material.gbx").Node;
             foreach(var c in parent.Chunks.Where(c=>c.Ignore).ToArray()) parent.Chunks.Remove(c);
             var reference=new GbxRefTableFile(table,flags,true,path.Replace('/','\\'));
-            foreach(var dev in parent.DeviceMaterials!) dev.References.Shader1.Descriptor=dev.References.Shader2.Descriptor=dev.References.Shader3.Descriptor=reference;
-            mat.Shader=parent;if (mat.References.Shader.Descriptor is not null) mat.References.Shader.Clear();
+            foreach(var dev in parent.DeviceMaterials!) dev.References.Shader.Descriptor=dev.References.ShaderDay.Descriptor=dev.References.ShaderNight.Descriptor=reference;
+            mat.MaterialModel=parent;if (mat.References.MaterialModel.Descriptor is not null) mat.References.MaterialModel.Clear();
             mesh.Materials=new External<CPlugMaterial>[] { new External<CPlugMaterial>(mat,null) };
             mesh.CustomMaterials=null;mesh.MaterialInsts=null;mesh.MaterialIds=[];
             var file=Path.Combine(folder,"TMIS_Path_"+mode+".Item.Gbx");

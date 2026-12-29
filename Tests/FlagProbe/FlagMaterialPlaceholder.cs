@@ -45,7 +45,7 @@ internal static class FlagMaterialPlaceholder
         var material = Gbx.Parse<CPlugMaterial>(new MemoryStream(materialBytes)).Node;
         var shaderDocument = Gbx.Parse<CPlugShaderApply>(new MemoryStream(shaderBytes));
         var shader = shaderDocument.Node;
-        Require(material.CustomMaterial is null && material.Shader is null && material.References.Shader.File is null,
+        Require(material.CustomMaterial is null && material.MaterialModel is null && material.References.MaterialModel.File is null,
             "Unexpected ordinary native material graph");
         Require(material.DeviceMaterials?.Length == 1 && shader.Passes?.Count == 1,
             "Expected one native device material and one native shader pass");
@@ -69,14 +69,14 @@ internal static class FlagMaterialPlaceholder
         if (noPasses) shader.Passes = [];
         foreach (var device in material.DeviceMaterials!)
         {
-            device.Shader1 = shader;
+            device.Shader = shader;
             // Native 0x015 reads this bool as FID-vs-inline for shader1.
-            // Shader2/3 are ALWAYS FID references in the native reader even
+            // ShaderDay/3 are ALWAYS FID references in the native reader even
             // though pinned GBX.NET models all three as generic NodeRefs.
             // Null tails serialize -1, valid under both interpretations.
-            if (dependencyFree) device.U03 = false;
-            device.Shader2 = device.Shader3 = dependencyFree ? null : shader;
-            if (device.References.Shader1.Descriptor is not null) device.References.Shader1.Clear(); if (device.References.Shader2.Descriptor is not null) device.References.Shader2.Clear(); if (device.References.Shader3.Descriptor is not null) device.References.Shader3.Clear();
+            if (dependencyFree) device.IsShaderExternal = false;
+            device.ShaderDay = device.ShaderNight = dependencyFree ? null : shader;
+            if (device.References.Shader.Descriptor is not null) device.References.Shader.Clear(); if (device.References.ShaderDay.Descriptor is not null) device.References.ShaderDay.Clear(); if (device.References.ShaderNight.Descriptor is not null) device.References.ShaderNight.Clear();
         }
         // v5 keeps shader/pass/pipeline objects with null scripts. v6 keeps
         // ShaderApply metadata while serializing an empty pass array instead.
@@ -96,20 +96,20 @@ internal static class FlagMaterialPlaceholder
             Require(reparsed.RefTable?.AncestorLevel == 3, "Native HLSL ancestry changed");
             ValidateScripts(reparsed.RefTable!);
         }
-        Require(reparsed.Node.DeviceMaterials?.Length == 1 && reparsed.Node.Shader is null
-            && reparsed.Node.References.Shader.File is null && reparsed.Node.CustomMaterial is null,
+        Require(reparsed.Node.DeviceMaterials?.Length == 1 && reparsed.Node.MaterialModel is null
+            && reparsed.Node.References.MaterialModel.File is null && reparsed.Node.CustomMaterial is null,
             "Unexpected reparsed source material graph");
         var deviceParsed = reparsed.Node.DeviceMaterials!.Single();
-        Require(deviceParsed.References.Shader1.File is null && deviceParsed.References.Shader2.File is null && deviceParsed.References.Shader3.File is null,
+        Require(deviceParsed.References.Shader.File is null && deviceParsed.References.ShaderDay.File is null && deviceParsed.References.ShaderNight.File is null,
             "ShaderApply must be inline in all device slots");
-        var inline = dependencyFree ? new[] { deviceParsed.Shader1 }
-            : new[] { deviceParsed.Shader1, deviceParsed.Shader2, deviceParsed.Shader3 };
+        var inline = dependencyFree ? new[] { deviceParsed.Shader }
+            : new[] { deviceParsed.Shader, deviceParsed.ShaderDay, deviceParsed.ShaderNight };
         Require(inline.All(s => s is not null && s.Passes?.Count == (noPasses ? 0 : 1) && s.RequirementFlags == 0),
             "An ordinary shader/pass was not preserved in a device slot");
         Require(inline.All(s => ReferenceEquals(s, inline[0])), "Native device slots must share one ShaderApply");
         if (dependencyFree)
         {
-            Require(!deviceParsed.U03 && deviceParsed.Shader2 is null && deviceParsed.Shader3 is null,
+            Require(!deviceParsed.IsShaderExternal && deviceParsed.ShaderDay is null && deviceParsed.ShaderNight is null,
                 "Native device layout requires false+inline first shader and null FID tails");
             Require(inline[0] is CPlugShaderApply, "Expected the native ShaderApply class");
             var parsedShader = (CPlugShaderApply)inline[0]!;

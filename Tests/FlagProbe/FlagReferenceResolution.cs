@@ -32,16 +32,16 @@ internal static class FlagReferenceResolution
             foreach (var c in mat.Chunks.Where(c => c.Ignore).ToArray()) mat.Chunks.Remove(c);
             mat.CustomMaterial = null;
             var chunk = mat.Chunks.OfType<CPlugMaterial.Chunk09079015>().Single();
-            chunk.U03 = []; chunk.U04 = null;
-            mat.Shader = null;
-            mat.References.Shader.Descriptor = Ref((mode == "NativeParentAbsolute" ? Game : "") + Parent, false);
+            mat.ColorTargetTables = []; mat.MaterialWaterArray = null;
+            mat.MaterialModel = null;
+            mat.References.MaterialModel.Descriptor = Ref((mode == "NativeParentAbsolute" ? Game : "") + Parent, false);
             if (mode.StartsWith("NativeShader"))
             {
                 var parent = Gbx.Parse<CPlugMaterial>(Data + Parent[9..]).Node;
                 foreach (var c in parent.Chunks.Where(c => c.Ignore).ToArray()) parent.Chunks.Remove(c);
                 foreach (var dev in parent.DeviceMaterials!)
-                    dev.References.Shader1.Descriptor = dev.References.Shader2.Descriptor = dev.References.Shader3.Descriptor = Ref((mode.EndsWith("Absolute") ? Game : "") + Shader, true);
-                mat.Shader = parent; if (mat.References.Shader.Descriptor is not null) mat.References.Shader.Clear();
+                    dev.References.Shader.Descriptor = dev.References.ShaderDay.Descriptor = dev.References.ShaderNight.Descriptor = Ref((mode.EndsWith("Absolute") ? Game : "") + Shader, true);
+                mat.MaterialModel = parent; if (mat.References.MaterialModel.Descriptor is not null) mat.References.MaterialModel.Clear();
             }
             mesh.Materials = mode == "NativeMaterialAbsolute" ? new External<CPlugMaterial>[] { new External<CPlugMaterial>(null, Ref(Game + "GameData/Stadium/Media/Material/ItemFlag.Material.Gbx", false)) }
                 : new External<CPlugMaterial>[] { new External<CPlugMaterial>(mat, null) };

@@ -22,7 +22,7 @@ byte[] Save<T>(T source) where T : CMwNod, new()
 T Reopen<T>(T source) where T : CMwNod, new() => Gbx.Parse<T>(new MemoryStream(Save(source))).Node;
 void Unchanged<T>(T source, Action rejected) where T : CMwNod, new()
 {
-    var before = Save(source); Reject(rejected); Check(before.SequenceEqual(Save(source)), "Rejected edit changed serialized bytes");
+    var before = Save(source); Reject(rejected); Check(before.SnapshotEquals(Save(source)), "Rejected edit changed serialized content");
 }
 
 var placement = new CGameItemPlacementParam { Flags = 0x51, CubeSize = 42, PivotSnapDistance = 17 };
@@ -90,7 +90,7 @@ foreach (var operation in new Action[]
         && ReferenceEquals(rawChunk, rawPlacement.Chunks.Get(0x2E020001)), "Raw-backed refusal changed source arrays/chunks");
     Check(rawPlacement.PivotPositions is [var rawPosition] && rawPosition == new Vec3(1, 2, 3)
         && rawPlacement.PivotRotations is [var rawRotation] && rawRotation == Quat.Identity
-        && rawChunk.Data!.SequenceEqual(rawBytes.ToArray()), "Raw-backed refusal modified array contents");
+        && rawChunk.Data!.SnapshotEquals(rawBytes.ToArray()), "Raw-backed refusal modified array contents");
     var roundtrip = Reopen(rawPlacement);
     Check(roundtrip.PivotPositions![0] == new Vec3(1, 2, 3) && roundtrip.PivotRotations![0] == Quat.Identity, "Raw-backed refusal changed parsed result");
 }
@@ -103,7 +103,7 @@ var recoveredPositions = recoveredPlacement.PivotPositions;
 Unchanged(recoveredPlacement, () => ItemEdits.EditPivotPosition(recoveredPlacement, 0, Vec3.Zero));
 Check(ReferenceEquals(recoveredPositions, recoveredPlacement.PivotPositions), "Recovered raw edit changed interpreted source");
 var recoveredAgain = Gbx.Parse<CGameItemPlacementParam>(new MemoryStream(Save(recoveredPlacement)), new GbxReadSettings { SafeSkippableChunks = true }).Node;
-Check(recoveredAgain.PivotPositions![0] == new Vec3(1, 2, 3) && recoveredAgain.Chunks.Get<CGameItemPlacementParam.Chunk2E020001>()!.Data!.SequenceEqual(rawChunk.Data), "Recovered raw source did not survive save/reparse");
+Check(recoveredAgain.PivotPositions![0] == new Vec3(1, 2, 3) && recoveredAgain.Chunks.Get<CGameItemPlacementParam.Chunk2E020001>()!.Data!.SnapshotEquals(rawChunk.Data), "Recovered raw source did not survive save/reparse");
 
 var light = new CPlugLightUserModel { Color = new(2, 3, 4), Intensity = 4, Distance = 12, PointEmissionRadius = 8, NightOnly = true };
 var lightChunk = light.CreateChunk<CPlugLightUserModel.Chunk090F9000>(); lightChunk.Version = 1; lightChunk.U01 = 123;
@@ -145,13 +145,18 @@ Unchanged(solid, () => ItemEdits.EditLightTransform(solid, new(), Vec3.Zero));
 transform.U05 = Iso4.Zero;
 Unchanged(solid, () => ItemEdits.EditLightTransform(solid, transform, Vec3.Zero));
 
-var variant = new NPlugItem_SVariant { EntityModel = prefab, HiddenInManualCycle = true, Tags = new() { ["weather"] = "wet", ["surface"] = "road" } };
-var sibling = new NPlugItem_SVariant { EntityModel = prefab, Tags = new() { ["keep"] = "yes" } };
+var variant = new NPlugItem_SVariant { EntityModel = prefab, HiddenInManualCycle = true, Tags = [new("weather", "wet"), new("surface", "road")] };
+var sibling = new NPlugItem_SVariant { EntityModel = prefab, Tags = [new("keep", "yes")] };
+variant.Tags.Add(new("repeated", "first"));
+variant.Tags.Add(new("repeated", "second"));
+variant.Tags.Add(new("weather", "duplicate"));
 var variants = new NPlugItem_SVariantList { Version = 1, Variants = [variant, sibling] };
 ItemEdits.EditVariant(variants, variant, new Dictionary<string, string?> { ["weather"] = "dry", ["new"] = "" }, false);
 var savedVariants = Reopen(variants);
-Check(savedVariants.Variants![0].Tags["weather"] == "dry" && savedVariants.Variants[0].Tags["surface"] == "road" && savedVariants.Variants[0].Tags["new"] == "", "Tag patch lost unrelated/empty tags");
-Check(!savedVariants.Variants[0].HiddenInManualCycle && savedVariants.Variants[1].Tags["keep"] == "yes", "Variant metadata changed incorrectly");
+Check(savedVariants.Variants![0].Tags.Where(p => p.Key == "repeated").Select(p => p.Value).SnapshotEquals(new[] { "first", "second" }), "Untouched duplicate tags/order were lost");
+Check(savedVariants.Variants[0].Tags.Where(p => p.Key == "weather").All(p => p.Value == "dry"), "Duplicate values of an edited key were not updated consistently");
+Check(savedVariants.Variants![0].Tags.GetValueOrDefault("weather") == "dry" && savedVariants.Variants[0].Tags.GetValueOrDefault("surface") == "road" && savedVariants.Variants[0].Tags.GetValueOrDefault("new") == "", "Tag patch lost unrelated/empty tags");
+Check(!savedVariants.Variants[0].HiddenInManualCycle && savedVariants.Variants[1].Tags.GetValueOrDefault("keep") == "yes", "Variant metadata changed incorrectly");
 Check(ReferenceEquals(savedVariants.Variants[0].EntityModel, savedVariants.Variants[1].EntityModel), "Variant shared topology changed");
 Unchanged(variants, () => ItemEdits.EditVariant(variants, variant, new Dictionary<string, string?> { ["weather"] = "bad", [""] = "bad" }, true));
 Unchanged(variants, () => ItemEdits.EditVariant(variants, new(), new Dictionary<string, string?>()));
@@ -160,7 +165,7 @@ Check(!Reopen(variants).Variants![0].Tags.ContainsKey("new") && variant.HiddenIn
 variants.Version = 0;
 Unchanged(variants, () => ItemEdits.EditVariant(variants, variant, new Dictionary<string, string?> { ["weather"] = "bad" }, false));
 ItemEdits.EditVariant(variants, variant, new Dictionary<string, string?> { ["weather"] = "version-zero" });
-Check(Reopen(variants).Version == 0 && Reopen(variants).Variants![0].Tags["weather"] == "version-zero", "Tag edit upgraded version-zero list");
+Check(Reopen(variants).Version == 0 && Reopen(variants).Variants![0].Tags.GetValueOrDefault("weather") == "version-zero", "Tag edit upgraded version-zero list");
 
 // Metadata edits do not resolve or replace external entity references.
 var refTable = new GbxRefTable();
@@ -180,7 +185,7 @@ documentBytes.Position = 0;
 var savedItem = Gbx.Parse<CGameItemModel>(documentBytes).Node;
 var externalVariant = ((NPlugItem_SVariantList)savedItem.EntityModel!).Variants![0];
 Check(savedItem.Name == "synthetic edits" && savedItem.DefaultPlacement!.PivotPositions![1] == new Vec3(8, 0, 0), "Full item did not retain edited placement/metadata");
-Check(externalVariant.References.EntityModel.File?.FilePath.Replace('\\', '/') == "Includes/Unresolved.Gbx" && externalVariant.Tags["external"] == "kept" && externalVariant.HiddenInManualCycle, "External variant metadata/reference did not round-trip");
+Check(externalVariant.References.EntityModel.File?.FilePath.Replace('\\', '/') == "Includes/Unresolved.Gbx" && externalVariant.Tags.GetValueOrDefault("external") == "kept" && externalVariant.HiddenInManualCycle, "External variant metadata/reference did not round-trip");
 Console.WriteLine($"PASS: {checks} edit checks, including binary save/reparse and rejected-write byte equality.");
 Console.WriteLine($"Bundled GBX.NET SHA256: {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(typeof(Gbx).Assembly.Location))).ToLowerInvariant()}");
 

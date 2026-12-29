@@ -196,12 +196,12 @@ public static class ItemFlagConversion
             foreach (var variant in existing.Variants)
             {
                 if (variant.EntityModel is null && variant.References.EntityModel.File is null) continue;
-                variant.Tags ??= new Dictionary<string, string>();
+                variant.Tags ??= [];
                 // Type=Flag is the classification; an existing MatModifier is the author's choice and
                 // is preserved, only a missing one is filled in with the vanilla value.
-                variant.Tags[TypeTagKey] = TypeTagValue;
+                variant.Tags.SetTag(TypeTagKey, TypeTagValue);
                 if (!variant.Tags.ContainsKey(MaterialModifierTagKey))
-                    variant.Tags[MaterialModifierTagKey] = MaterialModifierTagValue;
+                    variant.Tags.SetTag(MaterialModifierTagKey, MaterialModifierTagValue);
             }
             if (existing.Version < VariantListVersion) existing.Version = VariantListVersion;
             applied.Add($"tagged {TypeTagKey}={TypeTagValue} on every variant with a model");
@@ -228,11 +228,11 @@ public static class ItemFlagConversion
     }
 
     /// <summary>The tag pair the vanilla flag items carry on their model variant.</summary>
-    public static Dictionary<string, string> CreateFlagTags() => new()
-    {
-        [TypeTagKey] = TypeTagValue,
-        [MaterialModifierTagKey] = MaterialModifierTagValue,
-    };
+    public static List<KeyValuePair<string, string>> CreateFlagTags() =>
+    [
+        new(TypeTagKey, TypeTagValue),
+        new(MaterialModifierTagKey, MaterialModifierTagValue),
+    ];
 
     /// <summary>
     /// Refuse a conversion that would have to invent data, before anything is written, so a
@@ -256,7 +256,9 @@ public static class ItemFlagConversion
         List<string> applied, List<string> notes)
     {
         var placement = item.DefaultPlacement;
-        if (placement is null)
+        // GBX.NET 2.5.3 constructs an empty placement node even for files
+        // without authored placement. Such a node has no serializable chunks.
+        if (placement is null || placement.Chunks.Count == 0)
         {
             // There are no authored placement values to preserve. Start from the measured flag
             // values, including when normalization of existing values was not requested.

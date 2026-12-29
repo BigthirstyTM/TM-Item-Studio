@@ -27,7 +27,7 @@ Check("indexed null class id", () =>
 });
 Check("unknown class id rejected", () => Rejected(
     [1, 0, 0, 0, 0x44, 0x33, 0x22, 0x11, 0x78, 0x56, 0x34, 0x12],
-    typeof(Exception), "Unknown class ID: 0x11223344", 8, trailingMarker: true));
+    typeof(GBX.NET.Exceptions.ClassNotSupportedException), "Class ID 0x11223344", 8, trailingMarker: true));
 Check("truncated class id rejected", () => Rejected(
     [1, 0, 0, 0, 255, 255], typeof(EndOfStreamException), null, 6));
 Check("truncated node index rejected", () => Rejected(

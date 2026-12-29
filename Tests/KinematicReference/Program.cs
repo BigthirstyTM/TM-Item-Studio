@@ -1029,7 +1029,7 @@ Check("parse, save and reparse preserve both tracked archives structurally", () 
         var reparsed = Reparse(first);
         if (path == kinematicPath) VerifyKinematic(reparsed); else VerifyStatic(reparsed);
         var second = Save(reparsed);
-        Require(first.SequenceEqual(second), "second save of " + Path.GetFileName(path) + " is not byte-stable");
+        Require(first.SnapshotEquals(second), "second save of " + Path.GetFileName(path) + " is not byte-stable");
     }
 });
 
@@ -1049,7 +1049,7 @@ Check("constraint and timeline fields round-trip through the typed adapter", () 
         && fields.Rotation.Keys[0].DurationMilliseconds == 10000 && !fields.Rotation.Keys[0].Reverse, "rotation keys lost");
     var before = Save(item);
     Require(ItemMotion.Apply(constraint, fields).Success, "unchanged edit refused");
-    Require(Save(item).SequenceEqual(before), "unchanged edit rewrote the archive");
+    Require(Save(item).SnapshotEquals(before), "unchanged edit rewrote the archive");
     var edited = fields with { TranslationMax = 2, Translation = new(true, [new(KC.AnimEase.QuadOut, true, 2500)]) };
     Require(ItemMotion.Apply(constraint, edited).Success, "scalar/timeline edit refused");
     VerifyKinematic(Reparse(Save(item)), translationMax: 2, translationKeys: [(KC.AnimEase.QuadOut, true, 2500)]);
@@ -1073,10 +1073,10 @@ Check("binding resolver classifies the tracked constraint as world-relative and 
 Check("typed segment schema exposes no per-key waypoints", () =>
 {
     var keyParameters = typeof(ItemMotionKey).GetConstructors().Single().GetParameters();
-    Require(keyParameters.Select(p => p.Name).SequenceEqual(new[] { "Ease", "Reverse", "DurationMilliseconds" }),
+    Require(keyParameters.Select(p => p.Name).SnapshotEquals(new[] { "Ease", "Reverse", "DurationMilliseconds" }),
         "timeline keys gained positional data");
     var editProperties = typeof(ItemMotionEdit).GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(p => p.Name).ToArray();
-    Require(editProperties.SequenceEqual(new[] { "TranslationAxis", "TranslationMin", "TranslationMax",
+    Require(editProperties.SnapshotEquals(new[] { "TranslationAxis", "TranslationMin", "TranslationMax",
         "RotationAxis", "AngleMinDegrees", "AngleMaxDegrees", "Translation", "Rotation" }), "channel fields changed shape");
     var constraint = KinematicConstraint(ParseItem(kinematicPath));
     var timeline = constraint.TransAnimFunc!;

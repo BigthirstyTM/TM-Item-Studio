@@ -106,7 +106,7 @@ public sealed class ItemVariantSource
             {
                 variants.Add(new NPlugItem_SVariant
                 {
-                    Tags = new Dictionary<string, string>(variant.Tags),
+                    Tags = variant.Tags.ToList(),
                     HiddenInManualCycle = variant.HiddenInManualCycle,
                     EntityModel = variant.EntityModel,
                 });

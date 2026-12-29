@@ -55,7 +55,7 @@ Check("nested rotations, repeated prefab and original entry ownership", () =>
     Require(a.SourceId == b.SourceId && a.Path != b.Path, "Shared identity must differ from occurrence path.");
     Require(result.Handles.Prefabs.Count == 3, "Repeated nested prefab lost.");
     var owners = result.Handles.Entries.Where(x => ReferenceEquals(x.Prefab, nested)).ToArray();
-    Require(owners.Length == 8 && owners.Select(x => x.OriginalIndex).SequenceEqual(new[] { 0, 1, 2, 3, 0, 1, 2, 3 }), "Original array slots changed.");
+    Require(owners.Length == 8 && owners.Select(x => x.OriginalIndex).SnapshotEquals(new[] { 0, 1, 2, 3, 0, 1, 2, 3 }), "Original array slots changed.");
     Require(owners[3].Entry.Model is NPlugDyna_SKinematicConstraint, "Constraint handle missing.");
     Require(scene.Nodes.Count(x => x.Kind == ItemSceneKind.Constraint) == 2, "Constraint occurrences collapsed.");
     Require(ReferenceEquals(result.Handles.Prefabs[1].Source, result.Handles.Prefabs[2].Source), "Source graph cloned.");
@@ -88,7 +88,7 @@ Check("save/reparse keeps shared prefab topology and entry transforms", () =>
     using var before = new MemoryStream(); file.Save(before);
     ItemScene.Build(item, 0);
     using var after = new MemoryStream(); file.Save(after);
-    Require(before.ToArray().SequenceEqual(after.ToArray()), "Traversal changed serialized source bytes.");
+    Require(before.ToArray().SnapshotEquals(after.ToArray()), "Traversal changed serialized source bytes.");
     after.Position = 0;
     var reopened = Gbx.Parse<CGameItemModel>(after);
     var root = (CPlugPrefab)reopened.Node.EntityModel!;
@@ -341,7 +341,7 @@ Check("light save/reparse keeps ownership, sockets and persisted values", () =>
     using var before = new MemoryStream(); file.Save(before);
     ItemScene.Build(solid, 0);
     using var after = new MemoryStream(); file.Save(after);
-    Require(before.ToArray().SequenceEqual(after.ToArray()), "Traversal changed serialized source bytes.");
+    Require(before.ToArray().SnapshotEquals(after.ToArray()), "Traversal changed serialized source bytes.");
     after.Position = 0;
     var reopened = Gbx.Parse<CPlugSolid2Model>(after).Node;
     var result = ItemScene.Build(reopened, 0).Preview;
@@ -452,11 +452,11 @@ Check("collision inventory is read-only over serialized item bytes", () =>
     using var before = new MemoryStream(); file.Save(before);
     var beforeInventory = ItemScene.Build(item, 0).Preview;
     using var after = new MemoryStream(); file.Save(after);
-    Require(before.ToArray().SequenceEqual(after.ToArray()), "Traversal changed serialized source bytes.");
+    Require(before.ToArray().SnapshotEquals(after.ToArray()), "Traversal changed serialized source bytes.");
     after.Position = 0;
     var reopened = Gbx.Parse<CGameItemModel>(after).Node;
     var result = ItemScene.Build(reopened, 0).Preview;
-    Require(beforeInventory.Collisions.SequenceEqual(result.Collisions), "Collision classification changed after reparse.");
+    Require(beforeInventory.Collisions.SnapshotEquals(result.Collisions), "Collision classification changed after reparse.");
     var sources = result.Collisions.Select(c => (c.Source, c.State)).ToArray();
     Require(sources.Contains((ItemSceneCollisionSource.StaticObjectShape, ItemSceneState.Present)), "Static shape lost after reparse.");
     Require(sources.Contains((ItemSceneCollisionSource.CommonItemTrigger, ItemSceneState.Present)) && Has(result, "trigger-transform"), "Trigger lost after reparse.");
@@ -474,10 +474,10 @@ Check("collision inventory is read-only over serialized item bytes", () =>
     using var phyBefore = new MemoryStream(); phyFile.Save(phyBefore);
     var phyInventory = ItemScene.Build(ancient, 0).Preview;
     using var phyAfter = new MemoryStream(); phyFile.Save(phyAfter);
-    Require(phyBefore.ToArray().SequenceEqual(phyAfter.ToArray()), "Traversal changed serialized phy bytes.");
+    Require(phyBefore.ToArray().SnapshotEquals(phyAfter.ToArray()), "Traversal changed serialized phy bytes.");
     phyAfter.Position = 0;
     var phyResult = ItemScene.Build(Gbx.Parse<CGameCommonItemEntityModel>(phyAfter).Node, 0).Preview;
-    Require(phyInventory.Collisions.SequenceEqual(phyResult.Collisions), "Phy collision classification changed after reparse.");
+    Require(phyInventory.Collisions.SnapshotEquals(phyResult.Collisions), "Phy collision classification changed after reparse.");
     Require(phyResult.Collisions.Single(x => x.Source == ItemSceneCollisionSource.GameObjectHitShape).State == ItemSceneState.Present, "Phy hit shape lost after reparse.");
     Require(phyResult.Collisions.Where(x => x.Source is ItemSceneCollisionSource.GameObjectMoveShape or ItemSceneCollisionSource.GameObjectTriggerShape)
         .All(x => x.State == ItemSceneState.Absent), "Absent phy shape slots changed after reparse.");
@@ -491,7 +491,7 @@ Check("collision inventory is read-only over serialized item bytes", () =>
     using var namedBefore = new MemoryStream(); namedFile.Save(namedBefore);
     ItemScene.Build(namedPhy, 0);
     using var namedAfter = new MemoryStream(); namedFile.Save(namedAfter);
-    Require(namedBefore.ToArray().SequenceEqual(namedAfter.ToArray()), "Traversal changed serialized named-shape bytes.");
+    Require(namedBefore.ToArray().SnapshotEquals(namedAfter.ToArray()), "Traversal changed serialized named-shape bytes.");
     namedAfter.Position = 0;
     var namedResult = ItemScene.Build(Gbx.Parse<CGameObjectPhyModel>(namedAfter).Node, 0).Preview;
     var namedTrigger = namedResult.Collisions.Single(x => x.Source == ItemSceneCollisionSource.GameObjectTriggerShape);
@@ -559,7 +559,7 @@ Check("collision versions select serialized cooked or ordinary triangles", () =>
         var result = ItemScene.Build(parsed, 0).Preview;
         Require(result.Collisions.Single().State == ItemSceneState.Present, $"Supported mesh version {version} rejected.");
         Near(result.Geometry.Single().Positions, 1, 0, 0, 0, 1, 0, 0, 0, 0);
-        Require(result.Geometry.Single().Indices.SequenceEqual(new[] { 0, 1, 2 }), "Wrong triangle layout decoded.");
+        Require(result.Geometry.Single().Indices.SnapshotEquals(new[] { 0, 1, 2 }), "Wrong triangle layout decoded.");
     }
 });
 
@@ -639,7 +639,7 @@ Check("Mesh Modeler edition crystals produce preview geometry", () =>
     };
     var result = ItemScene.Build(item, 0).Preview;
     Require(result.Geometry.Count == 1, "Inline edition crystal did not produce geometry.");
-    Require(result.Geometry[0].Indices.SequenceEqual(new[] { 0, 1, 2, 3, 4, 5, 3, 5, 6 }) && result.Geometry[0].UVs.ContainsKey(0),
+    Require(result.Geometry[0].Indices.SnapshotEquals(new[] { 0, 1, 2, 3, 4, 5, 3, 5, 6 }) && result.Geometry[0].UVs.ContainsKey(0),
         "Crystal polygon triangulation or UV data was not converted.");
     Require(result.Materials.Single().Representation == "CrystalMaterial" && result.Mappings.Single().VisualIndex == 0,
         "Crystal material mapping was not exposed.");
@@ -650,7 +650,7 @@ Check("Mesh Modeler edition crystals produce preview geometry", () =>
     crystal.Layers.Insert(0, deformation);
     var withModifier = ItemScene.Build(item, 0).Preview;
     Require(withModifier.Diagnostics.Any(d => d.Code == "edition-deformation"), "Unverified deformation must be explicit.");
-    Require(withModifier.Geometry[0].WorldTransform!.SequenceEqual(before.WorldTransform!), "Modifier incorrectly transformed the next layer.");
+    Require(withModifier.Geometry[0].WorldTransform!.SnapshotEquals(before.WorldTransform!), "Modifier incorrectly transformed the next layer.");
     deformation.IsEnabled = false;
     Require(!ItemScene.Build(item, 0).Preview.Diagnostics.Any(d => d.Code == "edition-deformation"), "Disabled deformation must not affect preview.");
 
@@ -747,14 +747,14 @@ Check("deformation respects layer and group masks without changing source geomet
         MeshCrystal = new CPlugCrystal { Layers = [geometry, bend] } } };
     var preview = ItemScene.Build(item, 0).Preview;
     Require(!Has(preview, "edition-deformation"), "Measured control layout still reported unsupported.");
-    Require(!preview.Geometry[0].Positions.SequenceEqual(preview.Geometry[1].Positions), "Selected and unselected groups both unchanged or both transformed.");
+    Require(!preview.Geometry[0].Positions.SnapshotEquals(preview.Geometry[1].Positions), "Selected and unselected groups both unchanged or both transformed.");
     Require(points[0] == new Vec3(16, 1, 8), "Authored positions mutated.");
     bend.IsEnabled = false;
     var disabled = ItemScene.Build(item, 0).Preview;
-    Require(disabled.Geometry[0].Positions.SequenceEqual(disabled.Geometry[1].Positions), "Disabled modifier changed geometry.");
+    Require(disabled.Geometry[0].Positions.SnapshotEquals(disabled.Geometry[1].Positions), "Disabled modifier changed geometry.");
     bend.IsEnabled = true; bend.Mask[0].LayerId = "other-layer";
     var unrelated = ItemScene.Build(item, 0).Preview;
-    Require(unrelated.Geometry[0].Positions.SequenceEqual(unrelated.Geometry[1].Positions), "Unrelated layer mask changed geometry.");
+    Require(unrelated.Geometry[0].Positions.SnapshotEquals(unrelated.Geometry[1].Positions), "Unrelated layer mask changed geometry.");
 });
 
 Console.WriteLine($"{passed} passed, {failed} failed.");

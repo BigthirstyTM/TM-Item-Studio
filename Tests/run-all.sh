@@ -14,6 +14,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root" || exit 1
 
 suites=(
+    GbxContentSnapshot
     FlagConversion
     WavingFlagExport
     WavingFlagMapPackaging

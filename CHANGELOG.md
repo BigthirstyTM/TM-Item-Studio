@@ -2,6 +2,13 @@
 
 All notable changes to TM Item Studio are documented in this file.
 
+## [Unreleased]
+
+- Update the bundled parser to GBX.NET 2.5.3 and restore its matching runtime dependencies across the app and test tools.
+- Preserve ordered and duplicate variant tags with the new metadata API, and persist flag placement when the parser supplies an empty default node.
+- Compare serialized content independently of GBX save timestamps while retaining checksum validation and exact export-manifest hashes.
+- Fix the scheduled updater to build the supported net8.0 target with the selected SDK, restore updated dependencies, and include the dependency manifest in future update pull requests.
+
 ## [0.5.18] - 2026-11-01
 
 - Fit the visible model on initial load and camera reset without expanding the frame to distant pivot, light or motion helper points. Collision-only items retain a fallback.

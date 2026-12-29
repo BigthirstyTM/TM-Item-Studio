@@ -27,9 +27,9 @@ internal static class FlagMaterialIsolation
             mat.CustomMaterial = null;
             // Remove optional color-target file references, independently of shader.
             var matChunk = mat.Chunks.OfType<CPlugMaterial.Chunk09079015>().SingleOrDefault();
-            if (matChunk is not null) { matChunk.U03 = []; matChunk.U04 = null; }
+            if (matChunk is not null) { mat.ColorTargetTables = []; mat.MaterialWaterArray = null; }
             if (mode == "NativeNullShader")
-            { if (mat.References.Shader.Descriptor is not null) mat.References.Shader.Clear(); mat.Shader = null; mat.DeviceMaterials = []; }
+            { if (mat.References.MaterialModel.Descriptor is not null) mat.References.MaterialModel.Clear(); mat.MaterialModel = null; mat.DeviceMaterials = []; }
             if (mode is "ParentNullShaders" or "CurrentNativeParent" or "CurrentNativeShader")
             {
                 var parent = Gbx.Parse<CPlugMaterial>(Data + "Techno3/Media/Material/Tech3_Warp_TDiffSpec_VertexTween.Material.gbx").Node;
@@ -37,19 +37,19 @@ internal static class FlagMaterialIsolation
                 parent.CustomMaterial = null;
                 foreach (var dev in parent.DeviceMaterials!)
                 {
-                    if (dev.References.Shader1.Descriptor is not null) dev.References.Shader1.Clear(); if (dev.References.Shader2.Descriptor is not null) dev.References.Shader2.Clear(); if (dev.References.Shader3.Descriptor is not null) dev.References.Shader3.Clear();
+                    if (dev.References.Shader.Descriptor is not null) dev.References.Shader.Clear(); if (dev.References.ShaderDay.Descriptor is not null) dev.References.ShaderDay.Clear(); if (dev.References.ShaderNight.Descriptor is not null) dev.References.ShaderNight.Clear();
                     if (mode != "ParentNullShaders")
                     {
                         var shader = Gbx.Parse<CPlugShaderApply>(Data + "Techno3/Media/Shader/Tech3_Warp_TDiffSpec_VertexTween.Shader.Gbx").Node;
                         if (mode == "CurrentNativeParent")
-                            dev.References.Shader1.Descriptor = dev.References.Shader2.Descriptor = dev.References.Shader3.Descriptor = Ref("GameData/Techno3/Media/Shader/Tech3_Warp_TDiffSpec_VertexTween.Shader.Gbx");
-                        else dev.Shader1 = dev.Shader2 = dev.Shader3 = shader;
+                            dev.References.Shader.Descriptor = dev.References.ShaderDay.Descriptor = dev.References.ShaderNight.Descriptor = Ref("GameData/Techno3/Media/Shader/Tech3_Warp_TDiffSpec_VertexTween.Shader.Gbx");
+                        else dev.Shader = dev.ShaderDay = dev.ShaderNight = shader;
                     }
                 }
-                mat.Shader = parent; if (mat.References.Shader.Descriptor is not null) mat.References.Shader.Clear();
+                mat.MaterialModel = parent; if (mat.References.MaterialModel.Descriptor is not null) mat.References.MaterialModel.Clear();
             }
             if (mode == "CurrentNativeMaterial")
-                mat.References.Shader.Descriptor = Ref("GameData/Techno3/Media/Material/Tech3_Warp_TDiffSpec_VertexTween.Material.gbx");
+                mat.References.MaterialModel.Descriptor = Ref("GameData/Techno3/Media/Material/Tech3_Warp_TDiffSpec_VertexTween.Material.gbx");
             mesh.Materials = new External<CPlugMaterial>[] { new External<CPlugMaterial>(mat, null) };
             mesh.CustomMaterials = null; mesh.MaterialInsts = null; mesh.MaterialIds = [];
             var path = Path.Combine(folder, "TMIS_Isolate_" + mode + ".Item.Gbx");

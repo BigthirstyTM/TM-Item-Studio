@@ -123,7 +123,7 @@ public static class ItemMotionArray
                     if(e.Model is CPlugDynaObjectModel body){
                         if(!interned.TryGetValue(body,out var shared)){
                             using var stream=new MemoryStream();new Gbx<CPlugDynaObjectModel>(body){BodyCompression=GbxCompression.Uncompressed}.Save(stream);
-                            string hash=Convert.ToHexString(SHA256.HashData(stream.ToArray()));
+                            string hash=GbxContentSnapshot.Hash(stream.ToArray());
                             if(!pool.TryGetValue(hash,out shared))pool[hash]=shared=body;interned[body]=shared;
                         }
                         body.Mesh=shared.Mesh; // Share geometry, not native body model state.

@@ -485,9 +485,9 @@ internal static class FlagResearch
                 foreach(var chunk in material.Chunks.Where(c=>c.Ignore).ToArray()) material.Chunks.Remove(chunk);
                 if(root)
                 {
-                    if(material.References.Shader.File is {} shader) shader.FilePath="GameData\\"+shader.FilePath;
+                    if(material.References.MaterialModel.File is {} shader) shader.FilePath="GameData\\"+shader.FilePath;
                     foreach(var texture in material.CustomMaterial!.Textures!)
-                        if(texture.References.Texture.File is {} tex) tex.FilePath="GameData\\"+tex.FilePath;
+                        if(texture.References.BitmapOrImage.File is {} tex) tex.FilePath="GameData\\"+tex.FilePath;
                 }
                 materials.Add(new External<CPlugMaterial>(material,null));
             }
@@ -619,7 +619,7 @@ internal static class FlagResearch
                 mode == "Tall" ? "TMIS_CustomFlag_Standalone.Item.Gbx" : "TMIS_CustomFlag_WideStandalone.Item.Gbx");
             var item = Gbx.Parse<CGameItemModel>(path).Node;
             item.Name = "TMIS diagnostic " + mode;
-            if (mode == "NoTagWide") ((NPlugItem_SVariantList)item.EntityModel!).Variants![0].Tags!.Remove("Type");
+            if (mode == "NoTagWide") ((NPlugItem_SVariantList)item.EntityModel!).Variants![0].Tags!.RemoveTag("Type");
             var mesh = ((CPlugDynaObjectModel)Prefab(item).Ents![1].Model!).Mesh!;
             var original = ((CPlugDynaObjectModel)Prefab(Gbx.Parse<CGameItemModel>(Source).Node).Ents![1].Model!).Mesh!;
             foreach (var (v, i) in mesh.Visuals!.OfType<CPlugVisualIndexedTriangles>().Select((v, i) => (v, i)))

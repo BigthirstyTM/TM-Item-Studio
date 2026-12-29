@@ -149,13 +149,13 @@ public static class ItemEdits
         if (hiddenInManualCycle.HasValue && owner.Version < 1)
             throw new NotSupportedException("Version-zero lists do not serialize HiddenInManualCycle. No metadata or version was changed.");
         if (variant.Tags is null)
-            throw new NotSupportedException("Variant has no tag dictionary.");
-        var updated = new Dictionary<string, string>(variant.Tags, variant.Tags.Comparer);
+            throw new NotSupportedException("Variant has no tag list.");
+        var updated = variant.Tags.ToList();
         foreach (var (key, value) in tagChanges)
         {
             if (string.IsNullOrEmpty(key)) throw new ArgumentException("Tag keys must be nonempty.", nameof(tagChanges));
-            if (value is null) updated.Remove(key);
-            else updated[key] = value;
+            if (value is null) updated.RemoveTag(key);
+            else updated.SetTag(key, value);
         }
         variant.Tags = updated;
         if (hiddenInManualCycle.HasValue) variant.HiddenInManualCycle = hiddenInManualCycle.Value;

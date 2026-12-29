@@ -1,0 +1,10 @@
+﻿<Project>
+  <ItemGroup Condition="'@(Reference->WithMetadataValue('Identity', 'GBX.NET'))' != ''">
+    <PackageReference Remove="Microsoft.Extensions.DependencyInjection.Abstractions;Microsoft.Extensions.Logging.Abstractions;System.Diagnostics.DiagnosticSource;System.IO.Hashing;TmEssentials" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="10.0.15" />
+    <PackageReference Include="System.IO.Hashing" Version="10.0.15" />
+    <PackageReference Include="TmEssentials" Version="2.9.1" />
+  </ItemGroup>
+</Project>

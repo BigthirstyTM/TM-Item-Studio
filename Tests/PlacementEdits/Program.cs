@@ -99,7 +99,7 @@ Reject(() => ItemPlacementAlternatives.Write(reopened,
 Reject(() => ItemPlacementAlternatives.Edit(reopened, 1, new(Vec3.Zero, Vec3.Zero)), "out-of-range index was accepted");
 Reject(() => ItemPlacementAlternatives.Remove(reopened, -1), "negative index was accepted");
 Reject(() => ItemPlacementAlternatives.EditPosition(reopened, 0, new Vec3(0, 0, float.NaN)), "non-finite position edit was accepted");
-Check(before.SequenceEqual(Save(reopened)), "a rejected edit mutated the serialized bytes");
+Check(before.SnapshotEquals(Save(reopened)), "a rejected edit mutated the serialized bytes");
 
 // ---- an unrecognised payload is never overwritten ----
 foreach (var (data, reason) in new (byte[], string)[]

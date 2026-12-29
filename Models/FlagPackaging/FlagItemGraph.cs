@@ -112,7 +112,7 @@ internal sealed record FlagItemGraph(string StructureHash, string[] VisualHashes
     static string NodeHash<T>(T node) where T : CMwNod
     {
         using var stream = new MemoryStream(); new Gbx<T>(node).Save(stream);
-        return PackagingGuard.Hash(stream.ToArray());
+        return GbxContentSnapshot.Hash(stream.ToArray());
     }
 }
 

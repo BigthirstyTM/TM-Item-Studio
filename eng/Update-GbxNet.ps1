@@ -14,6 +14,7 @@ $vertexBuffersPatchPath = Join-Path $repoRoot 'patches\gbx-net-versioned-vertex-
 $customModelsPatchPath = Join-Path $repoRoot 'patches\gbx-net-custom-model-references.patch'
 $outputPath = Join-Path $repoRoot 'lib\GBX.NET.dll'
 $manifestPath = Join-Path $repoRoot 'lib\GBX.NET.version.json'
+$dependenciesPath = Join-Path $repoRoot 'lib\GBX.NET.dependencies.props'
 
 if (-not (Test-Path $patchPath)) {
     throw "Compatibility patch not found: $patchPath"
@@ -47,17 +48,20 @@ try {
     # GBX.NET 2.5.0 contains generated source paths longer than the default
     # Windows Git checkout limit. Enable Git's long-path handling for this
     # clone only; this avoids requiring a machine-wide Git configuration.
-    & git -c core.longpaths=true clone --quiet --depth 1 --branch $tag $Repository $sourcePath
+    & git -c core.longpaths=true -c advice.detachedHead=false clone --quiet --depth 1 --branch $tag $Repository $sourcePath
     if ($LASTEXITCODE -ne 0) { throw "git clone failed with exit code $LASTEXITCODE." }
 
     $commit = (& git -C $sourcePath rev-parse HEAD).Trim()
     if ([string]::IsNullOrWhiteSpace($commit)) { throw 'Could not resolve the upstream commit.' }
 
     $patchHash = (Get-FileHash $patchPath -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ((Test-Path $manifestPath) -and (Test-Path $outputPath)) {
+    if ((Test-Path $manifestPath) -and (Test-Path $outputPath) -and (Test-Path $dependenciesPath)) {
         try {
             $existing = Get-Content -Raw $manifestPath | ConvertFrom-Json
             if ($existing.customModelsPatchSha256 -eq (Get-FileHash $customModelsPatchPath -Algorithm SHA256).Hash.ToLowerInvariant() -and
+                $existing.updaterSha256 -eq (Get-FileHash $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -and
+                $existing.dependenciesSha256 -eq (Get-FileHash $dependenciesPath -Algorithm SHA256).Hash.ToLowerInvariant() -and
+                $existing.assemblySha256 -eq (Get-FileHash $outputPath -Algorithm SHA256).Hash.ToLowerInvariant() -and
                 $existing.vertexBuffersPatchSha256 -eq (Get-FileHash $vertexBuffersPatchPath -Algorithm SHA256).Hash.ToLowerInvariant() -and
                 $existing.skinWeightsPatchSha256 -eq (Get-FileHash $skinPatchPath -Algorithm SHA256).Hash.ToLowerInvariant() -and
                 $existing.deformationLayerPatchSha256 -eq (Get-FileHash $deformationPatchPath -Algorithm SHA256).Hash.ToLowerInvariant() -and $existing.version -eq $Version -and
@@ -148,13 +152,55 @@ try {
     & git -C $sourcePath apply $customModelsPatchPath
     if ($LASTEXITCODE -ne 0) { throw 'Could not apply custom model reference patch.' }
 
+    # Build only the framework shipped by Item Studio. New upstream frameworks
+    # must not silently select an unrelated SDK from the hosted runner image.
+    $projectPath = Join-Path $sourcePath 'Src\GBX.NET\GBX.NET.csproj'
+    [xml] $project = Get-Content -Raw $projectPath
+    $runtimeDependencies = @($project.SelectNodes('/Project/ItemGroup[not(@Condition)]/PackageReference') | Where-Object {
+        $_.Include -and $_.Version -and $_.PrivateAssets -ne 'all'
+    })
+    if ($runtimeDependencies.Count -eq 0) { throw 'Upstream runtime dependencies could not be determined.' }
+    $projectText = Get-Content -Raw $projectPath
+    if ($projectText -notmatch '<TargetFrameworks>[^<]*net8\.0[^<]*</TargetFrameworks>') {
+        throw 'Upstream no longer targets net8.0; review compatibility before updating.'
+    }
+    $projectText = $projectText -replace '<TargetFrameworks>[^<]*</TargetFrameworks>', '<TargetFrameworks>net8.0</TargetFrameworks>'
+    Set-Content -LiteralPath $projectPath -Value $projectText -Encoding UTF8
     Write-Host 'Building the patched net8.0 assembly...'
-    & dotnet build (Join-Path $sourcePath 'Src\GBX.NET\GBX.NET.csproj') -c Release -f net8.0 --nologo -m:2 -p:GeneratePackageOnBuild=false
+    & dotnet build $projectPath -c Release -f net8.0 --nologo -m:2 -p:GeneratePackageOnBuild=false -p:LangVersion=latest
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed with exit code $LASTEXITCODE." }
+
+    # Resolve the runtime closure, not just direct package references. Some test
+    # tools also pin transitive packages (for example DiagnosticSource).
+    $assets = Get-Content -Raw (Join-Path $sourcePath 'Src\GBX.NET\obj\project.assets.json') | ConvertFrom-Json
+    $target = ($assets.targets.PSObject.Properties | Where-Object Name -eq 'net8.0').Value
+    if ($null -eq $target) { throw 'The net8.0 dependency graph was not produced.' }
+    $resolved = @{}
+    $queue = [Collections.Generic.Queue[string]]::new()
+    foreach ($dependency in $runtimeDependencies) { $queue.Enqueue($dependency.Include) }
+    while ($queue.Count -gt 0) {
+        $name = $queue.Dequeue()
+        if ($resolved.ContainsKey($name)) { continue }
+        $package = @($target.PSObject.Properties | Where-Object { $_.Name.StartsWith($name + '/', [StringComparison]::OrdinalIgnoreCase) })
+        if ($package.Count -ne 1) { throw "Cannot resolve runtime dependency: $name" }
+        $resolved[$name] = $package[0].Name.Substring($name.Length + 1)
+        foreach ($child in $package[0].Value.dependencies.PSObject.Properties) { $queue.Enqueue($child.Name) }
+    }
+    $runtimeDependencies = @($resolved.Keys | Sort-Object | ForEach-Object { [pscustomobject]@{ Include = $_; Version = $resolved[$_] } })
 
     $builtPath = Join-Path $sourcePath 'Src\GBX.NET\bin\Release\net8.0\GBX.NET.dll'
     if (-not (Test-Path $builtPath)) { throw "Build output not found: $builtPath" }
     Copy-Item $builtPath $outputPath -Force
+
+    # A raw DLL reference has no transitive NuGet metadata. Keep every consumer
+    # on the same dependency versions as the upstream assembly we just built.
+    $dependencyLines = @('<Project>', '  <ItemGroup Condition="''@(Reference->WithMetadataValue(''Identity'', ''GBX.NET''))'' != ''''">')
+    $dependencyLines += '    <PackageReference Remove="' + (($runtimeDependencies | ForEach-Object { $_.Include }) -join ';') + '" />'
+    foreach ($dependency in $runtimeDependencies) {
+        $dependencyLines += '    <PackageReference Include="' + $dependency.Include + '" Version="' + $dependency.Version + '" />'
+    }
+    $dependencyLines += @('  </ItemGroup>', '</Project>')
+    $dependencyLines | Set-Content -LiteralPath $dependenciesPath -Encoding UTF8
 
     $manifest = [ordered]@{
         package = 'GBX.NET'
@@ -163,6 +209,10 @@ try {
         upstreamTag = $tag
         upstreamCommit = $commit
         targetFramework = 'net8.0'
+        updaterSha256 = (Get-FileHash $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        dependenciesSha256 = (Get-FileHash $dependenciesPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        assemblySha256 = (Get-FileHash $outputPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        runtimeDependencies = @($runtimeDependencies | ForEach-Object { @{ package = $_.Include; version = $_.Version } })
         compatibilityPatch = 'patches/gbx-net-null-class-id.patch'
         compatibilityPatchSha256 = $patchHash
         skinWeightsPatchSha256 = (Get-FileHash $skinPatchPath -Algorithm SHA256).Hash.ToLowerInvariant()

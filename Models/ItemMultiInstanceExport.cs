@@ -180,7 +180,7 @@ public static class ItemMultiInstance
                 [
                     new NPlugItem_SVariant
                     {
-                        Tags = new Dictionary<string, string>(activeVariant.Tags),
+                        Tags = activeVariant.Tags.ToList(),
                         HiddenInManualCycle = activeVariant.HiddenInManualCycle,
                         EntityModel = instanced
                     }

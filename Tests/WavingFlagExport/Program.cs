@@ -17,7 +17,7 @@ Check("capability and snapshot isolation", () => {
     var source = Source(); var before = Save(source); var original = source.Node.EntityModel;
     var c = ItemWavingFlagExport.GetCapability(source);
     Req(c.Supported && c.VertexCount == 12 && c.TriangleCount == 12 && c.MeshCount == 1, c.Summary);
-    Req(before.SequenceEqual(Save(source)) && ReferenceEquals(original, source.Node.EntityModel), "Capability mutated source.");
+    Req(before.SnapshotEquals(Save(source)) && ReferenceEquals(original, source.Node.EntityModel), "Capability mutated source.");
 });
 foreach (var mode in new[] { ItemWavingFlagExport.Mode.Swallowtail, ItemWavingFlagExport.Mode.Long250, ItemWavingFlagExport.Mode.Round })
 Check("byte-exact preset " + mode, () => {
@@ -25,7 +25,7 @@ Check("byte-exact preset " + mode, () => {
     var r = ItemWavingFlagExport.Export(source, new() { Mode = mode, OutputName = "Preset" + mode });
     var files = Unzip(r.Bytes); var item = files.Single(p => p.Key.EndsWith(".Item.Gbx")).Value;
     Req(Hash(item) == Hash(Resource("TMIS_MatRemap_" + mode + ".Item.Gbx")), "Preset bytes changed.");
-    VerifyPackage(r, files); Req(before.SequenceEqual(Save(source)), "Preset mutated source.");
+    VerifyPackage(r, files); Req(before.SnapshotEquals(Save(source)), "Preset mutated source.");
     File.WriteAllBytes(Path.Combine(fixtures, r.FileName), r.Bytes);
 });
 foreach (var edge in Enum.GetValues<ItemWavingFlagExport.AttachmentEdge>())
@@ -41,7 +41,7 @@ Check("86-frame topology/UV/normal/pin round-trip " + edge, () => {
     Req(body.LocAnim is null && body.DynaShape is null && body.StaticShape is null && body.Mesh!.Visuals!.Count == 5, "Wrong motion/physics graph.");
     bool max = edge is ItemWavingFlagExport.AttachmentEdge.MaximumX or ItemWavingFlagExport.AttachmentEdge.MaximumZ;
     foreach (var v in body.Mesh!.Visuals!.Cast<CPlugVisualIndexedTriangles>()) {
-        Req(v.Vertices.Length == 12 * 86 && v.SubVisuals!.Length == 86 && v.IndexBuffer!.Indices.SequenceEqual(input.IndexBuffer!.Indices), "Wrong topology.");
+        Req(v.Vertices.Length == 12 * 86 && v.SubVisuals!.Length == 86 && v.IndexBuffer!.Indices.SnapshotEquals(input.IndexBuffer!.Indices), "Wrong topology.");
         Req(v.TexCoords.Length == 2, "Lost UV channel.");
         for (int f = 0; f < 86; f++) for (int i = 0; i < 12; i++) {
             var p = v.Vertices[f * 12 + i]; var a = input.Vertices[i].Position;
@@ -53,14 +53,14 @@ Check("86-frame topology/UV/normal/pin round-trip " + edge, () => {
         }
         Req(v.Vertices.Take(12).Where((p, i) => p.Position != v.Vertices[21 * 12 + i].Position).Any(), "No authored deformation.");
     }
-    Req(before.SequenceEqual(Save(source)), "Source-mesh export mutated input.");
+    Req(before.SnapshotEquals(Save(source)), "Source-mesh export mutated input.");
     File.WriteAllBytes(Path.Combine(fixtures, r.FileName), r.Bytes);
     if (!z && edge == ItemWavingFlagExport.AttachmentEdge.MinimumX) File.WriteAllBytes(Path.Combine(fixtures, "InlineStaticClothSource.Item.Gbx"), before);
 });
 Check("missing normals reconstruction", () => {
     var source = Source(); var visual = Visual(source); visual.Vertices = visual.Vertices.Select(p => p with { Normal = null }).ToArray();
     var before = Save(source); var r = ItemWavingFlagExport.Export(source);
-    Req(r.Warnings.Any(w => w.Contains("reconstructed")) && before.SequenceEqual(Save(source)), "Reconstruction/isolation failed.");
+    Req(r.Warnings.Any(w => w.Contains("reconstructed")) && before.SnapshotEquals(Save(source)), "Reconstruction/isolation failed.");
 });
 Check("rigid static transform baked once", () => {
     var source = Source(); var root = (CPlugPrefab)source.Node.EntityModel!; root.Ents![0].Position = new(11, 13, 17); root.Ents[0].Rotation = new(0, 0, MathF.Sqrt(.5f), MathF.Sqrt(.5f));
@@ -68,9 +68,23 @@ Check("rigid static transform baked once", () => {
     var output = Gbx.Parse<CGameItemModel>(new MemoryStream(Unzip(r.Bytes).Single(p => p.Key.EndsWith(".Item.Gbx")).Value));
     var v = (CPlugVisualIndexedTriangles)((CPlugDynaObjectModel)Prefab(output.Node).Ents![0].Model!).Mesh!.Visuals![0];
     Req(Math.Abs(v.Vertices[0].Position.X - 11) < .00001 && Math.Abs(v.Vertices[0].Position.Y - 13) < .00001 && Math.Abs(v.Vertices[0].Position.Z - 17) < .00001, "Transform lost.");
-    Req(before.SequenceEqual(Save(source)), "Transform export mutated input.");
+    Req(before.SnapshotEquals(Save(source)), "Transform export mutated input.");
 });
-Check("deterministic package", () => { var source = Source(); Req(ItemWavingFlagExport.Export(source).Bytes.SequenceEqual(ItemWavingFlagExport.Export(source).Bytes), "Nondeterministic output."); });
+Check("deterministic package content with verified payload hashes", () => {
+    var source = Source();
+    var a = ItemWavingFlagExport.Export(source); var b = ItemWavingFlagExport.Export(source);
+    var fa = Unzip(a.Bytes); var fb = Unzip(b.Bytes);
+    VerifyPackage(a, fa); VerifyPackage(b, fb);
+    Req(fa.Keys.SequenceEqual(fb.Keys), "Package entries changed.");
+    foreach (var name in fa.Keys.Where(n => !n.EndsWith("/manifest.json")))
+        Req(fa[name].SnapshotEquals(fb[name]), $"Package content changed: {name}");
+    // VerifyPackage checks exact lengths and hashes against each signed file.
+    // These fields vary with its save timestamp; compare remaining metadata.
+    var ma = System.Text.Json.Nodes.JsonNode.Parse(a.ManifestJson)!;
+    var mb = System.Text.Json.Nodes.JsonNode.Parse(b.ManifestJson)!;
+    ma.AsObject().Remove("files"); mb.AsObject().Remove("files");
+    Req(System.Text.Json.Nodes.JsonNode.DeepEquals(ma, mb), "Package metadata changed.");
+});
 Check("preset default filenames are distinct and source-independent", () => {
     var source = Source();
     var names = new[] { ItemWavingFlagExport.Mode.Swallowtail, ItemWavingFlagExport.Mode.Long250, ItemWavingFlagExport.Mode.Round }
@@ -104,7 +118,7 @@ Check("invalid controls and zero extent refuse atomically", () => {
     var source = Source(); var before = Save(source);
     Reject(() => ItemWavingFlagExport.Export(source, new() { Edge = ItemWavingFlagExport.AttachmentEdge.MinimumZ }));
     foreach (var o in new[] { new ItemWavingFlagExport.Options { Amplitude = float.NaN }, new() { Wavelength = 0 }, new() { PeriodSeconds = -1 }, new() { Edge = (ItemWavingFlagExport.AttachmentEdge)99 } }) Reject(() => ItemWavingFlagExport.Export(source, o));
-    Req(before.SequenceEqual(Save(source)), "Refusal mutated source.");
+    Req(before.SnapshotEquals(Save(source)), "Refusal mutated source.");
 });
 Console.WriteLine($"{checks} offline checks passed; no game test was run. Fixtures: {fixtures}");
 
