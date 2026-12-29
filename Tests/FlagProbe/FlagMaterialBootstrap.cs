@@ -24,11 +24,11 @@ internal static class FlagMaterialBootstrap
             var mat = Gbx.Parse<CPlugMaterial>("C:/Users/PC/OpenplanetNext/Extract/GameData/Stadium/Media/Material/ItemFlag.Material.Gbx").Node;
             foreach (var c in mat.Chunks.Where(c => c.Ignore).ToArray()) mat.Chunks.Remove(c);
             mat.CustomMaterial = null;
-            mat.Shader = null;
-            if (mat.References.Shader.Descriptor is not null) mat.References.Shader.Clear();
+            mat.MaterialModel = null;
+            if (mat.References.MaterialModel.Descriptor is not null) mat.References.MaterialModel.Clear();
             mat.DeviceMaterials = [];
             var materialChunk = mat.Chunks.OfType<CPlugMaterial.Chunk09079015>().Single();
-            materialChunk.U03 = []; materialChunk.U04 = null;
+            mat.ColorTargetTables = []; mat.MaterialWaterArray = null;
             mesh.Materials = new External<CPlugMaterial>[] { new External<CPlugMaterial>(mat, null) };
             mesh.MaterialIds = [];
             mesh.Chunks.OfType<CPlugSolid2Model.Chunk090BB000>().Single().Version = mode == "Custom28" ? 28 : 15;

@@ -23,12 +23,21 @@ jobs:
             8.0.x
             10.0.x
 
+      - name: Select the updater SDK
+        shell: pwsh
+        run: |
+          $sdk = dotnet --list-sdks | ForEach-Object { ($_ -split ' ')[0] } | Where-Object { $_ -like '10.*' } | Sort-Object { [version]$_ } -Descending | Select-Object -First 1
+          @{ sdk = @{ version = $sdk; rollForward = 'latestPatch' } } | ConvertTo-Json | Set-Content global.json
+
       - name: Restore Item Studio dependencies
         run: dotnet restore
 
       - name: Update the patched GBX.NET assembly
         shell: pwsh
         run: ./eng/Update-GbxNet.ps1
+
+      - name: Restore updated parser dependencies
+        run: dotnet restore
 
       - name: Verify all regression suites
         shell: bash
@@ -51,3 +60,4 @@ jobs:
           add-paths: |
             lib/GBX.NET.dll
             lib/GBX.NET.version.json
+            lib/GBX.NET.dependencies.props

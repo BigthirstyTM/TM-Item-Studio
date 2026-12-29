@@ -1,7 +1,7 @@
 diff --git a/Src/GBX.NET/Serialization/GbxReader.NodeRef.cs b/Src/GBX.NET/Serialization/GbxReader.NodeRef.cs
 --- a/Src/GBX.NET/Serialization/GbxReader.NodeRef.cs
 +++ b/Src/GBX.NET/Serialization/GbxReader.NodeRef.cs
-@@ -35,7 +35,7 @@
+@@ -35,5 +35,5 @@
 -        if (encapsulation is not null && rawClassId == uint.MaxValue)
 +        if (rawClassId == uint.MaxValue)
          {

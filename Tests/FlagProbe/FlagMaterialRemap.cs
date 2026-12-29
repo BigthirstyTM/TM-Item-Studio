@@ -50,12 +50,12 @@ internal static class FlagMaterialRemap
         foreach (var chunk in placeholder.Chunks.Where(c => c.Ignore).ToArray())
             placeholder.Chunks.Remove(chunk);
         placeholder.CustomMaterial = null;
-        placeholder.Shader = null;
-        if (placeholder.References.Shader.Descriptor is not null) placeholder.References.Shader.Clear();
+        placeholder.MaterialModel = null;
+        if (placeholder.References.MaterialModel.Descriptor is not null) placeholder.References.MaterialModel.Clear();
         placeholder.DeviceMaterials = [];
         var materialChunk = placeholder.Chunks.OfType<CPlugMaterial.Chunk09079015>().Single();
-        materialChunk.U03 = [];
-        materialChunk.U04 = null;
+        placeholder.ColorTargetTables = [];
+        placeholder.MaterialWaterArray = null;
         var placeholderBytes = Save(new Gbx<CPlugMaterial>(placeholder));
         ValidatePlaceholder(placeholderBytes);
 
@@ -264,7 +264,7 @@ internal static class FlagMaterialRemap
         var parsed = Gbx.Parse<CPlugMaterial>(new MemoryStream(bytes));
         Require((parsed.RefTable?.Files.Count ?? 0) == 0 && (parsed.RefTable?.Resources.Count ?? 0) == 0,
             "Placeholder must not carry external references");
-        Require(parsed.Node.References.Shader.File is null && parsed.Node.Shader is null && parsed.Node.CustomMaterial is null
+        Require(parsed.Node.References.MaterialModel.File is null && parsed.Node.MaterialModel is null && parsed.Node.CustomMaterial is null
             && (parsed.Node.DeviceMaterials?.Length ?? 0) == 0, "Placeholder must not carry a shader/custom material");
     }
 }

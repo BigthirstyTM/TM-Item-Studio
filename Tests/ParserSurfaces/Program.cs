@@ -1,3 +1,4 @@
+using TM_Item_Studio.Models;
 using GBX.NET;
 using GBX.NET.Engines.Plug;
 using System.Security.Cryptography;
@@ -15,7 +16,7 @@ var expected = new (string Suffix, string? Type)[] {
 var directory = Path.Combine(AppContext.BaseDirectory, "Fixtures");
 var actual = Directory.GetFiles(directory, "*.Shape.Gbx").Select(Path.GetFileName).Order().ToArray();
 var names = expected.Select(t => $"GmSurfFixture{t.Suffix}.Shape.Gbx").Order().ToArray();
-if (!actual.SequenceEqual(names)) throw new Exception("Every contributed shape must have an explicit case.");
+if (!actual.SnapshotEquals(names)) throw new Exception("Every contributed shape must have an explicit case.");
 foreach (var test in expected)
 {
     var path = Path.Combine(directory, $"GmSurfFixture{test.Suffix}.Shape.Gbx");
@@ -26,7 +27,7 @@ foreach (var test in expected)
     file.BodyCompression = GbxCompression.Uncompressed;
     using var output = new MemoryStream();
     file.Save(output);
-    if (!output.ToArray().SequenceEqual(original.ToArray())) throw new Exception($"Archive changed: {test.Suffix}");
+    if (!output.ToArray().SnapshotEquals(original.ToArray())) throw new Exception($"Archive changed: {test.Suffix}");
     output.Position = 0;
     if (Gbx.Parse<CPlugSurface>(output).Node.Surf?.GetType().Name != test.Type) throw new Exception($"Reparse failed: {test.Suffix}");
     Console.WriteLine($"PASS: {Path.GetFileName(path)} parse/save/reparse, unchanged decompressed archive");
@@ -62,7 +63,7 @@ foreach (var version in new[] { 1, 0 })
     new Gbx<CPlugVertexStream>(stream).Save(output);
     output.Position = 0;
     var read = Gbx.Parse<CPlugVertexStream>(output).Node;
-    if (!read.Positions!.SequenceEqual(stream.Positions) || !read.Normals!.SequenceEqual(stream.Normals))
+    if (!read.Positions!.SnapshotEquals(stream.Positions) || !read.Normals!.SnapshotEquals(stream.Normals))
         throw new Exception("Version 1 independent channel data changed.");
     Console.WriteLine("PASS: version 1 independent buffers survive shared declaration metadata");
 }

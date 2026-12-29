@@ -84,11 +84,11 @@ foreach (var materialFile in materialFiles)
                 continue;
 
             var resolved = ResolveTexture(materialRelative, bitmap.References.Image.File.FilePath,
-                textureSlot.References.Texture.File?.FilePath, imagesByRelativePath, imagesByName);
+                textureSlot.References.BitmapOrImage.File?.FilePath, imagesByRelativePath, imagesByName);
             if (resolved is null)
             {
                 missing.Add(new MissingReference(materialRelative, textureSlot.Name,
-                    bitmap.References.Image.File.FilePath, textureSlot.References.Texture.File?.FilePath));
+                    bitmap.References.Image.File.FilePath, textureSlot.References.BitmapOrImage.File?.FilePath));
                 continue;
             }
 

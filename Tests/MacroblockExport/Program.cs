@@ -323,7 +323,7 @@ Check("multi-instance item embeds one mesh for twenty copies", () =>
 
     var export = ItemMultiInstance.Export(fresh, 1, instances, itemId);
 
-    Require(SaveDocument(fresh).SequenceEqual(before), "The export modified the document it was handed.");
+    Require(SaveDocument(fresh).SnapshotEquals(before), "The export modified the document it was handed.");
     Require(export.InstanceCount == 20, $"Exported {export.InstanceCount} copies instead of 20.");
     Require(export.EntryCount == 20 * entriesPerCopy,
         $"Exported {export.EntryCount} entries instead of {20 * entriesPerCopy}.");

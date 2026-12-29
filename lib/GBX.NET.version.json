@@ -1,12 +1,37 @@
-﻿{
+{
     "package":  "GBX.NET",
-    "version":  "2.5.0",
+    "version":  "2.5.3",
     "upstreamRepository":  "https://github.com/BigBang1112/gbx-net",
-    "upstreamTag":  "v2.5.0",
-    "upstreamCommit":  "11dc57abbc005ececd95d88bcab640747eba2930",
+    "upstreamTag":  "v2.5.3",
+    "upstreamCommit":  "487714b70766ffc7782559a22ebdfc79282fa384",
     "targetFramework":  "net8.0",
+    "updaterSha256":  "ba9185d1b354e52ae0acfd09bde95a0d5d4d20a4be788861d302727f71858e85",
+    "dependenciesSha256":  "f7efb299b9bb40f1573549d8c5232cad42a4354028ef6d7fde9f06e7b735ad75",
+    "assemblySha256":  "e4be3d88cef166b1348b8966f9b819c4412b746ee716309e7fb294b71b53908c",
+    "runtimeDependencies":  [
+                                {
+                                    "version":  "10.0.15",
+                                    "package":  "Microsoft.Extensions.DependencyInjection.Abstractions"
+                                },
+                                {
+                                    "version":  "10.0.15",
+                                    "package":  "Microsoft.Extensions.Logging.Abstractions"
+                                },
+                                {
+                                    "version":  "10.0.15",
+                                    "package":  "System.Diagnostics.DiagnosticSource"
+                                },
+                                {
+                                    "version":  "10.0.15",
+                                    "package":  "System.IO.Hashing"
+                                },
+                                {
+                                    "version":  "2.9.1",
+                                    "package":  "TmEssentials"
+                                }
+                            ],
     "compatibilityPatch":  "patches/gbx-net-null-class-id.patch",
-    "compatibilityPatchSha256":  "5ec5c4ff4d26f2e5d70e2147a8f4f9a8299a7663c723c16dd8df2722920aba61",
+    "compatibilityPatchSha256":  "b6b1be8b3baec3f584d48457e7b6c7c09c4641c04f671cbc7cec788c906fa698",
     "skinWeightsPatchSha256":  "1ceed94db46b8b71a35a699b25adc609d9789fdea386685f683eb0ddeb695568",
     "deformationLayerPatchSha256":  "8c3fb90434e0a1b8974b1aa915fb3dce6802f5838cf71101691c42812053f9e6",
     "vertexBuffersPatchSha256":  "7d8615039363088ea5434db61157a3e984be96905a9e0fad8e8eba8d50ebb9d0",

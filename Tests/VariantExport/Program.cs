@@ -127,7 +127,7 @@ NPlugItem_SVariantList ListOf(params NPlugItem_SVariant[] variants) => new() { V
 NPlugItem_SVariant Tagged(CMwNod? model) => new()
 {
     EntityModel = model,
-    Tags = new() { ["surface"] = "road", ["weather"] = "wet" },
+    Tags = [new("surface", "road"), new("weather", "wet")],
     HiddenInManualCycle = true
 };
 
@@ -143,7 +143,7 @@ Check(ReferenceEquals(parsed.Node.EntityModel, root), "Selecting a preview must 
 var saved = Reopen(Save(sources[1].Save));
 var savedList = (NPlugItem_SVariantList)saved.Node.EntityModel!;
 Check(savedList.Version == 1 && savedList.Variants!.Length == 2, "Save must preserve list version/count");
-Check(savedList.Variants![0].Tags["surface"] == "road" && savedList.Variants[0].Tags["weather"] == "wet", "Tags must round-trip");
+Check(savedList.Variants![0].Tags.GetValueOrDefault("surface") == "road" && savedList.Variants[0].Tags.GetValueOrDefault("weather") == "wet", "Tags must round-trip");
 Check(savedList.Variants[0].HiddenInManualCycle, "Hidden flag must round-trip");
 Check(savedList.Variants[1].EntityModel is CPlugStaticObjectModel, "Non-prefab entity must round-trip");
 
@@ -175,7 +175,7 @@ Check(externalViews.Count == 1 && externalViews[0].PreviewRoot is null, "Unresol
 var externalSaved = Reopen(Save(externalViews[0].Save));
 var externalVariant = ((NPlugItem_SVariantList)externalSaved.Node.EntityModel!).Variants![0];
 Check(externalVariant.References.EntityModel.File?.FilePath.Replace('\\', '/') == "Includes/External.Prefab.Gbx", "External path must survive export");
-Check(externalVariant.HiddenInManualCycle && externalVariant.Tags["weather"] == "wet", "External variant metadata must survive");
+Check(externalVariant.HiddenInManualCycle && externalVariant.Tags.GetValueOrDefault("weather") == "wet", "External variant metadata must survive");
 Check(externalSaved.RefTable?.AncestorLevel == 1, "External reference base must survive export");
 
 // Combining is explicit, preserves per-variant data, and uses the first document's metadata.
@@ -185,7 +185,7 @@ var combined = Reopen(Save(output => ItemVariantSource.SaveCombined(combinedSour
 var combinedList = (NPlugItem_SVariantList)combined.Node.EntityModel!;
 Check(combined.Node.Name == "Fixture", "First file must supply item metadata");
 Check(combinedList.Version == 1 && combinedList.Variants!.Length == 3, "Combine must retain all three entries");
-Check(combinedList.Variants![0].HiddenInManualCycle && combinedList.Variants[0].Tags["surface"] == "road", "Combine must retain flags and tags");
+Check(combinedList.Variants![0].HiddenInManualCycle && combinedList.Variants[0].Tags.GetValueOrDefault("surface") == "road", "Combine must retain flags and tags");
 Check(combinedList.Variants[1].EntityModel is CPlugStaticObjectModel && combinedList.Variants[2].EntityModel is CPlugStaticObjectModel, "Combine must retain non-prefab entities and order");
 Check(ReferenceEquals(parsed.Node.EntityModel, root), "Successful combine must restore source root");
 Check(Reopen(Save(sources[0].Save)).Node.EntityModel is NPlugItem_SVariantList { Variants.Length: 2 }, "Normal export after combine must still save original file");
@@ -238,7 +238,7 @@ if (args.Length == 2 && args[0] == "--verify-browser")
     Gbx<CGameItemModel> Download(string name) => Reopen(File.ReadAllBytes(Path.Combine(args[1], name + ".Item.Gbx")));
     var preserved = (NPlugItem_SVariantList)Download("browser-preserved").Node.EntityModel!;
     Check(preserved.Variants!.Length == 2 && preserved.Version == 1, "Browser selection export must retain the whole list");
-    Check(preserved.Variants[0].HiddenInManualCycle && preserved.Variants[0].Tags["surface"] == "road", "Browser export must retain first variant metadata after selecting second");
+    Check(preserved.Variants[0].HiddenInManualCycle && preserved.Variants[0].Tags.GetValueOrDefault("surface") == "road", "Browser export must retain first variant metadata after selecting second");
     Check(Download("browser-second").Node.EntityModel is CPlugStaticObjectModel, "Selected-file export must not implicitly combine");
     var combinedDownload = Download("browser-combined");
     var browserList = (NPlugItem_SVariantList)combinedDownload.Node.EntityModel!;
